@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ED+</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="popupTitle"></h1>
+      <label class="extension-toggle" for="enabled">
+        <input id="enabled" type="checkbox" role="switch">
+        <span class="switch-track" aria-hidden="true"></span>
+        <span data-i18n="toggleLabel"></span>
+      </label>
+      <p id="status" role="status" data-i18n="loadingSettings"></p>
+      <button id="clear-data" type="button" data-i18n="clearDataButton"></button>
+    </main>
+    <div id="reset-dialog" class="dialog-backdrop" hidden>
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-message" tabindex="-1">
+        <h2 id="dialog-title" data-i18n="resetDialogTitle"></h2>
+        <p id="dialog-message" data-i18n="resetDialogMessage"></p>
+        <p id="dialog-status" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button id="cancel-reset" type="button" data-i18n="cancelButton"></button>
+          <button id="confirm-reset" type="button" data-i18n="confirmDeleteButton"></button>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">
+      <p id="footer-content">
+        <span id="footer-credit"></span> <span id="authors-container"></span>
+        <br />
+        <span id="version"></span>
+        <br />
+        <a id="repository-link" target="_blank" rel="noopener noreferrer"></a>
+      </p>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

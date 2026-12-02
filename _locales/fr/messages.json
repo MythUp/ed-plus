@@ -1,0 +1,128 @@
+{
+  "extensionName": {
+    "message": "ED+"
+  },
+  "extensionDescription": {
+    "message": "Recalcule les moyennes EcoleDirecte depuis les notes visibles et permet d'ajouter des notes temporaires."
+  },
+  "popupTitle": {
+    "message": "ED+"
+  },
+  "toggleLabel": {
+    "message": "Activer l'extension"
+  },
+  "loadingSettings": {
+    "message": "Chargement des réglages..."
+  },
+  "statusEnabled": {
+    "message": "Activé"
+  },
+  "statusDisabled": {
+    "message": "Désactivé"
+  },
+  "statusReadError": {
+    "message": "Impossible de lire le réglage de l'extension."
+  },
+  "statusSaveError": {
+    "message": "Impossible d'enregistrer le réglage de l'extension."
+  },
+  "clearDataButton": {
+    "message": "Effacer les données mémorisées"
+  },
+  "clearDataHelp": {
+    "message": "Efface le réglage x/20 et les espaces masqués, sans modifier l'activation ou la désactivation de l'extension."
+  },
+  "resetDialogTitle": {
+    "message": "Effacer les données mémorisées ?"
+  },
+  "resetDialogMessage": {
+    "message": "Le réglage x/20 sera réinitialisé et tous les espaces masqués seront restaurés. L'état d'activation de l'extension sera conservé."
+  },
+  "cancelButton": {
+    "message": "Annuler"
+  },
+  "confirmDeleteButton": {
+    "message": "Effacer"
+  },
+  "statusDeleteReadError": {
+    "message": "Impossible de lire les données mémorisées."
+  },
+  "statusDeleteError": {
+    "message": "Impossible d'effacer les données mémorisées."
+  },
+  "statusDeleteSuccess": {
+    "message": "Données effacées. Le réglage d'activation est conservé."
+  },
+  "footerCredit": {
+    "message": "Développé avec ❤️ par"
+  },
+  "footerRepository": {
+    "message": "Dépôt"
+  },
+  "footerError": {
+    "message": "Impossible d'afficher les informations de l'extension."
+  },
+  "authorJoin": {
+    "message": "et"
+  },
+  "authorSeparator": {
+    "message": ","
+  },
+  "x20AriaLabel": {
+    "message": "Normaliser l'affichage des notes sur 20"
+  },
+  "x20Title": {
+    "message": "Basculer l'affichage des notes sur 20"
+  },
+  "temporaryGradeAriaLabel": {
+    "message": "Note temporaire"
+  },
+  "removeTemporaryGrade": {
+    "message": "Supprimer cette note temporaire"
+  },
+  "addTemporaryGrade": {
+    "message": "Ajouter une note temporaire"
+  },
+  "gradeLabel": {
+    "message": "Note"
+  },
+  "maximumLabel": {
+    "message": "Sur"
+  },
+  "coefficientLabel": {
+    "message": "Coefficient"
+  },
+  "addButton": {
+    "message": "Ajouter"
+  },
+  "gradeRangeError": {
+    "message": "La note doit être comprise entre 0 et son maximum."
+  },
+  "hideWorkspace": {
+    "message": "Masquer cet espace de travail"
+  },
+  "hideWorkspaceAria": {
+    "message": "Masquer $1"
+  },
+  "hiddenWorkspacesCount": {
+    "message": "Espaces masqués ($1)"
+  },
+  "noHiddenWorkspaces": {
+    "message": "Aucun espace masqué"
+  },
+  "restoreWorkspace": {
+    "message": "Restaurer cet espace"
+  },
+  "restoreWorkspaceAria": {
+    "message": "Restaurer $1"
+  },
+  "x20SaveError": {
+    "message": "ED+ : impossible d'enregistrer le réglage x/20."
+  },
+  "workspaceSaveError": {
+    "message": "ED+ : impossible d'enregistrer la liste des espaces masqués."
+  },
+  "settingsReadError": {
+    "message": "ED+ : impossible de lire les réglages de l'extension."
+  }
+}

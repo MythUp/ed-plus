@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extensionName__",
+  "version": "1.0.0",
+  "author": ["MythUp"],
+  "homepage_url": "https://github.com/MythUp/ed-plus",
+  "description": "__MSG_extensionDescription__",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Moyennes EcoleDirecte",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.ecoledirecte.com/*/*/Notes*",
+        "https://www.ecoledirecte.com/*/*/EspacesTravail*"
+      ],
+      "js": ["calculator.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

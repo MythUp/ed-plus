@@ -1,0 +1,128 @@
+{
+  "extensionName": {
+    "message": "ED+"
+  },
+  "extensionDescription": {
+    "message": "Recalculates EcoleDirecte averages from visible grades and lets you add temporary grades."
+  },
+  "popupTitle": {
+    "message": "ED+"
+  },
+  "toggleLabel": {
+    "message": "Enable the extension"
+  },
+  "loadingSettings": {
+    "message": "Loading settings..."
+  },
+  "statusEnabled": {
+    "message": "Enabled"
+  },
+  "statusDisabled": {
+    "message": "Disabled"
+  },
+  "statusReadError": {
+    "message": "Could not read the extension setting."
+  },
+  "statusSaveError": {
+    "message": "Could not save the extension setting."
+  },
+  "clearDataButton": {
+    "message": "Clear saved data"
+  },
+  "clearDataHelp": {
+    "message": "Clears the x/20 preference and hidden workspaces, while keeping the extension enabled/disabled setting."
+  },
+  "resetDialogTitle": {
+    "message": "Clear saved data?"
+  },
+  "resetDialogMessage": {
+    "message": "This will reset the x/20 preference and restore all hidden workspaces. The extension's enabled/disabled setting will be kept."
+  },
+  "cancelButton": {
+    "message": "Cancel"
+  },
+  "confirmDeleteButton": {
+    "message": "Clear data"
+  },
+  "statusDeleteReadError": {
+    "message": "Could not read the saved data."
+  },
+  "statusDeleteError": {
+    "message": "Could not clear the saved data."
+  },
+  "statusDeleteSuccess": {
+    "message": "Saved data cleared. The extension setting was kept."
+  },
+  "footerCredit": {
+    "message": "Developed with ❤️ by"
+  },
+  "footerRepository": {
+    "message": "Repository"
+  },
+  "footerError": {
+    "message": "Could not load extension information."
+  },
+  "authorJoin": {
+    "message": "and"
+  },
+  "authorSeparator": {
+    "message": ","
+  },
+  "x20AriaLabel": {
+    "message": "Normalize displayed grades to a scale of 20"
+  },
+  "x20Title": {
+    "message": "Toggle grade display on a scale of 20"
+  },
+  "temporaryGradeAriaLabel": {
+    "message": "Temporary grade"
+  },
+  "removeTemporaryGrade": {
+    "message": "Remove this temporary grade"
+  },
+  "addTemporaryGrade": {
+    "message": "Add a temporary grade"
+  },
+  "gradeLabel": {
+    "message": "Grade"
+  },
+  "maximumLabel": {
+    "message": "Out of"
+  },
+  "coefficientLabel": {
+    "message": "Coefficient"
+  },
+  "addButton": {
+    "message": "Add"
+  },
+  "gradeRangeError": {
+    "message": "The grade must be between 0 and its maximum."
+  },
+  "hideWorkspace": {
+    "message": "Hide this workspace"
+  },
+  "hideWorkspaceAria": {
+    "message": "Hide $1"
+  },
+  "hiddenWorkspacesCount": {
+    "message": "Hidden workspaces ($1)"
+  },
+  "noHiddenWorkspaces": {
+    "message": "No hidden workspaces"
+  },
+  "restoreWorkspace": {
+    "message": "Restore this workspace"
+  },
+  "restoreWorkspaceAria": {
+    "message": "Restore $1"
+  },
+  "x20SaveError": {
+    "message": "ED+: could not save the x/20 setting."
+  },
+  "workspaceSaveError": {
+    "message": "ED+: could not save the hidden workspaces."
+  },
+  "settingsReadError": {
+    "message": "ED+: could not read extension settings."
+  }
+}

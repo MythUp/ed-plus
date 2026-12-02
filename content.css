@@ -1,0 +1,149 @@
+.edplus-add-note,
+.edplus-note-form button,
+.edplus-remove-note {
+  margin: 3px;
+  padding: 3px 7px;
+  border: 1px solid #6c757d;
+  border-radius: 4px;
+  background: #fff;
+  color: #212529;
+  font: inherit;
+  cursor: pointer;
+}
+
+.edplus-add-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-width: 22px;
+  padding: 0 5px;
+  font-size: 0.85em;
+}
+
+.edplus-scale-toggle {
+  margin-left: 0.5rem;
+}
+
+.edplus-scale-toggle button {
+  width: auto;
+  cursor: pointer;
+}
+
+.edplus-note-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 5px;
+  margin: 6px 0;
+  padding: 6px;
+  border: 1px solid #adb5bd;
+  border-radius: 4px;
+  background: #f8f9fa;
+  font: 12px sans-serif;
+}
+
+.edplus-note-form label {
+  display: grid;
+  gap: 2px;
+}
+
+.edplus-note-form input {
+  box-sizing: border-box;
+  width: 65px;
+  padding: 3px;
+}
+
+.edplus-temp-note {
+  margin: 0 2px;
+  padding: 0;
+  border: 0;
+  background: #fff3cd;
+  color: #664d03;
+  font: inherit;
+}
+
+.edplus-remove-note {
+  padding: 0 5px;
+  border-color: transparent;
+  color: #842029;
+  font-size: 0.85em;
+  vertical-align: middle;
+}
+
+.edplus-workspace-card {
+  position: relative;
+}
+
+.edplus-workspace-card[hidden] {
+  display: none !important;
+}
+
+.edplus-hide-workspace,
+.edplus-restore-workspace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #adb5bd;
+  border-radius: 50%;
+  background: #fff;
+  color: #495057;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.edplus-hide-workspace {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  z-index: 1;
+}
+
+.edplus-hidden-workspaces {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+.edplus-hidden-summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edplus-hidden-list {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.edplus-hidden-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.edplus-hidden-workspace-link {
+  color: #0c448d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.edplus-hidden-empty {
+  color: #6c757d;
+  font-size: 0.9em;
+}
+
+.edplus-restore-workspace {
+  flex: 0 0 auto;
+  border-color: #198754;
+  color: #198754;
+  font-size: 16px;
+}
