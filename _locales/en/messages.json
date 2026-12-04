@@ -30,13 +30,13 @@
     "message": "Clear saved data"
   },
   "clearDataHelp": {
-    "message": "Clears the x/20 preference and hidden workspaces, while keeping the extension enabled/disabled setting."
+    "message": "Clears the x/20 preference and restores hidden workspaces."
   },
   "resetDialogTitle": {
     "message": "Clear saved data?"
   },
   "resetDialogMessage": {
-    "message": "This will reset the x/20 preference and restore all hidden workspaces. The extension's enabled/disabled setting will be kept."
+    "message": "This resets the x/20 preference and restores all hidden workspaces."
   },
   "cancelButton": {
     "message": "Cancel"
@@ -51,7 +51,10 @@
     "message": "Could not clear the saved data."
   },
   "statusDeleteSuccess": {
-    "message": "Saved data cleared. The extension setting was kept."
+    "message": "Saved data cleared."
+  },
+  "nonAffiliationDisclaimer": {
+    "message": "ED+ is an independent project and is not affiliated with Aplim or EcoleDirecte."
   },
   "footerCredit": {
     "message": "Developed with ❤️ by"

@@ -42,3 +42,10 @@ test("formats a French decimal and suppresses trailing zeros", function () {
   assert.equal(calculator.formatAverage(16.98), "16,98");
   assert.equal(calculator.formatAverage(17), "17");
 });
+
+test("detects Notes and Workspaces sections from the current SPA route", function () {
+  assert.equal(calculator.getPageSection("/E/1410/Notes"), "notes");
+  assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/"), "workspaces");
+  assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/941"), "other");
+  assert.equal(calculator.getPageSection("/E/1410/Messagerie"), "other");
+});

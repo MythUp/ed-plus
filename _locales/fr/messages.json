@@ -30,13 +30,13 @@
     "message": "Effacer les données mémorisées"
   },
   "clearDataHelp": {
-    "message": "Efface le réglage x/20 et les espaces masqués, sans modifier l'activation ou la désactivation de l'extension."
+    "message": "Efface le réglage x/20 et restaure les espaces masqués."
   },
   "resetDialogTitle": {
     "message": "Effacer les données mémorisées ?"
   },
   "resetDialogMessage": {
-    "message": "Le réglage x/20 sera réinitialisé et tous les espaces masqués seront restaurés. L'état d'activation de l'extension sera conservé."
+    "message": "Le réglage x/20 sera réinitialisé et tous les espaces masqués seront restaurés."
   },
   "cancelButton": {
     "message": "Annuler"
@@ -51,7 +51,10 @@
     "message": "Impossible d'effacer les données mémorisées."
   },
   "statusDeleteSuccess": {
-    "message": "Données effacées. Le réglage d'activation est conservé."
+    "message": "Données effacées."
+  },
+  "nonAffiliationDisclaimer": {
+    "message": "ED+ est un projet indépendant, non affilié à Aplim ni à EcoleDirecte."
   },
   "footerCredit": {
     "message": "Développé avec ❤️ par"

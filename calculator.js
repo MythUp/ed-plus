@@ -77,12 +77,24 @@
     return value.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
   }
 
+  function getPageSection(pathname) {
+    const path = String(pathname).replace(/\/+$/, "");
+    if (/\/E\/[^/]+\/Notes$/i.test(path)) {
+      return "notes";
+    }
+    if (/\/E\/[^/]+\/EspacesTravail$/i.test(path)) {
+      return "workspaces";
+    }
+    return "other";
+  }
+
   const api = {
     parseNumber: parseNumber,
     parseGradeLabel: parseGradeLabel,
     calculateSubjectAverage: calculateSubjectAverage,
     calculateGeneralAverage: calculateGeneralAverage,
-    formatAverage: formatAverage
+    formatAverage: formatAverage,
+    getPageSection: getPageSection
   };
 
   if (typeof module !== "undefined" && module.exports) {

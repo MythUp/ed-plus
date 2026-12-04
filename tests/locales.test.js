@@ -36,3 +36,19 @@ test("manifest and extension UI reference defined localized messages", function 
     assert.ok(french[key], "French message missing: " + key);
   });
 });
+
+test("popup and README disclose no affiliation with Aplim or EcoleDirecte", function () {
+  assert.match(english.nonAffiliationDisclaimer.message, /not affiliated with Aplim.*EcoleDirecte/);
+  assert.match(french.nonAffiliationDisclaimer.message, /non affilié à Aplim.*EcoleDirecte/);
+  const popup = fs.readFileSync(path.join(root, "popup.html"), "utf8");
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  assert.match(popup, /data-i18n="nonAffiliationDisclaimer"/);
+  assert.match(readme, /not affiliated with Aplim.*EcoleDirecte/);
+});
+
+test("content script is available to track client-side navigation across EcoleDirecte", function () {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  assert.ok(manifest.content_scripts.some(function (entry) {
+    return entry.matches.includes("https://www.ecoledirecte.com/*");
+  }));
+});

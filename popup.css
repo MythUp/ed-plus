@@ -132,6 +132,13 @@ p {
   margin-bottom: 14px;
 }
 
+.disclaimer {
+  margin: 8px 0 0;
+  color: #6c757d;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
 .dialog-actions {
   display: flex;
   justify-content: flex-end;

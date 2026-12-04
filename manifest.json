@@ -8,14 +8,13 @@
   "description": "__MSG_extensionDescription__",
   "permissions": ["storage"],
   "action": {
-    "default_title": "Moyennes EcoleDirecte",
+    "default_title": "__MSG_extensionName__",
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
       "matches": [
-        "https://www.ecoledirecte.com/*/*/Notes*",
-        "https://www.ecoledirecte.com/*/*/EspacesTravail*"
+        "https://www.ecoledirecte.com/*"
       ],
       "js": ["calculator.js", "content.js"],
       "css": ["content.css"],

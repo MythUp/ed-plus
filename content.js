@@ -5,6 +5,7 @@
   const noteData = new WeakMap();
   const lastComputedAverages = new WeakMap();
   const originalAverages = new Map();
+  let currentSection = getCurrentSection();
   let normalizeNotes = false;
   let hiddenWorkspaces = [];
   let extensionEnabled = null;
@@ -14,6 +15,10 @@
 
   function message(key, substitutions) {
     return chrome.i18n.getMessage(key, substitutions) || key;
+  }
+
+  function getCurrentSection() {
+    return calculator.getPageSection(location.pathname);
   }
 
   function parseDisplayedNumber(element) {
@@ -498,7 +503,7 @@
   }
 
   function renderWorkspaceControls() {
-    if (!extensionEnabled || !location.pathname.endsWith("/EspacesTravail")) {
+    if (!extensionEnabled || currentSection !== "workspaces") {
       return;
     }
     const hiddenIds = new Set(hiddenWorkspaces.map(function (workspace) { return workspace.id; }));
@@ -531,28 +536,8 @@
     });
   }
 
-  function refreshPageControls() {
-    addControls();
-    addScaleToggle();
-    renderWorkspaceControls();
-  }
-
-  function enableExtension() {
-    if (extensionEnabled) {
-      return;
-    }
-    extensionEnabled = true;
-    refreshPageControls();
-    calculate();
-    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
-  }
-
-  function disableExtension() {
-    if (!extensionEnabled) {
-      return;
-    }
-    extensionEnabled = false;
-    observer.disconnect();
+  function cleanupPage() {
+    pageObserver.disconnect();
     clearTimeout(recalculateTimer);
 
     document.querySelectorAll(
@@ -572,6 +557,42 @@
     restoreOriginalAverages();
   }
 
+  function refreshPageControls() {
+    if (currentSection === "notes") {
+      addControls();
+      addScaleToggle();
+      calculate();
+      pageObserver.observe(document.body, { childList: true, characterData: true, subtree: true });
+      return;
+    }
+    if (currentSection === "workspaces") {
+      renderWorkspaceControls();
+      pageObserver.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  function syncPageSection() {
+    const nextSection = getCurrentSection();
+    if (nextSection === currentSection) {
+      return;
+    }
+    cleanupPage();
+    currentSection = nextSection;
+    if (extensionEnabled) {
+      refreshPageControls();
+    }
+  }
+
+  function enableExtension() {
+    extensionEnabled = true;
+    refreshPageControls();
+  }
+
+  function disableExtension() {
+    extensionEnabled = false;
+    cleanupPage();
+  }
+
   function setExtensionEnabled(enabled) {
     if (enabled) {
       enableExtension();
@@ -580,8 +601,12 @@
     }
   }
 
-  const observer = new MutationObserver(function (mutations) {
+  const pageObserver = new MutationObserver(function (mutations) {
     if (!extensionEnabled) {
+      return;
+    }
+    syncPageSection();
+    if (!extensionEnabled || currentSection === "other") {
       return;
     }
     const relevant = mutations.some(function (mutation) {
@@ -591,10 +616,26 @@
       return !target || !target.closest(".edplus-note-form, .edplus-add-note, .edplus-remove-note");
     });
     if (relevant) {
-      refreshPageControls();
+      if (currentSection === "notes") {
+        addControls();
+        addScaleToggle();
+        renderWorkspaceControls();
+      } else {
+        renderWorkspaceControls();
+      }
       scheduleRecalculation();
     }
   });
+
+  const routeObserver = new MutationObserver(syncPageSection);
+  routeObserver.observe(document.documentElement, { childList: true, subtree: true });
+  window.setInterval(syncPageSection, 500);
+  window.addEventListener("pageshow", syncPageSection);
+  window.addEventListener("popstate", syncPageSection);
+  window.addEventListener("hashchange", syncPageSection);
+  document.addEventListener("click", function () {
+    setTimeout(syncPageSection, 0);
+  }, true);
 
   chrome.storage.onChanged.addListener(function (changes, areaName) {
     if (areaName !== "local") {
@@ -615,7 +656,9 @@
           return workspace && typeof workspace.id === "string" && typeof workspace.title === "string";
         })
         : [];
-      renderWorkspaceControls();
+      if (extensionEnabled) {
+        renderWorkspaceControls();
+      }
     }
     if (Object.prototype.hasOwnProperty.call(changes, "enabled")) {
       storageChangesReceived.add("enabled");
@@ -642,8 +685,10 @@
     if (!storageChangesReceived.has("enabled")) {
       setExtensionEnabled(settings.enabled !== false);
     } else if (extensionEnabled) {
-      refreshPageControls();
-      calculate();
+      syncPageSection();
+      if (currentSection === getCurrentSection()) {
+        refreshPageControls();
+      }
     }
   });
 })();
