@@ -3,7 +3,7 @@
     "message": "ED+"
   },
   "extensionDescription": {
-    "message": "Recalcule les moyennes EcoleDirecte depuis les notes visibles et permet d'ajouter des notes temporaires."
+    "message": "Recalcule les notes visibles, ajoute des notes temporaires et tire au sort des membres d'un espace EcoleDirecte."
   },
   "popupTitle": {
     "message": "ED+"
@@ -13,15 +13,6 @@
   },
   "ctrlEnterSendToggle": {
     "message": "Envoyer un message avec Ctrl+Entrée"
-  },
-  "loadingSettings": {
-    "message": "Chargement des réglages..."
-  },
-  "statusEnabled": {
-    "message": "Activé"
-  },
-  "statusDisabled": {
-    "message": "Désactivé"
   },
   "statusReadError": {
     "message": "Impossible de lire le réglage de l'extension."
@@ -33,13 +24,13 @@
     "message": "Effacer les données mémorisées"
   },
   "clearDataHelp": {
-    "message": "Efface les préférences mémorisées et restaure les espaces masqués."
+    "message": "Efface les préférences, les espaces masqués et l'historique des tirages."
   },
   "resetDialogTitle": {
     "message": "Effacer les données mémorisées ?"
   },
   "resetDialogMessage": {
-    "message": "Les préférences mémorisées seront réinitialisées et tous les espaces masqués seront restaurés."
+    "message": "Les préférences et l'historique des tirages seront réinitialisés, et tous les espaces masqués seront restaurés."
   },
   "cancelButton": {
     "message": "Annuler"
@@ -130,5 +121,65 @@
   },
   "settingsReadError": {
     "message": "ED+ : impossible de lire les réglages de l'extension."
+  },
+  "pickerTitle": {
+    "message": "Tirage au sort des membres"
+  },
+  "pickerCategories": {
+    "message": "Inclure"
+  },
+  "pickerStudents": {
+    "message": "Élèves"
+  },
+  "pickerParents": {
+    "message": "Parents"
+  },
+  "pickerTeachers": {
+    "message": "Professeurs"
+  },
+  "pickerStaff": {
+    "message": "Personnel / direction"
+  },
+  "pickerPutBack": {
+    "message": "Remettre les personnes tirées dans la liste"
+  },
+  "pickerAnimate": {
+    "message": "Animer le tirage"
+  },
+  "pickerAnimating": {
+    "message": "Tirage en cours…"
+  },
+  "pickerAnimationError": {
+    "message": "La liste des membres a changé pendant l'animation. Veuillez relancer le tirage."
+  },
+  "pickerDraw": {
+    "message": "Tirer une personne"
+  },
+  "pickerHistory": {
+    "message": "Historique des tirages ($1)"
+  },
+  "pickerResetHistory": {
+    "message": "Réinitialiser l'historique"
+  },
+  "pickerEmptyHistory": {
+    "message": "Personne n'a encore été tiré au sort."
+  },
+  "pickerLastDraw": {
+    "message": "Personne tirée : $1"
+  },
+  "pickerNoCandidates": {
+    "message": "Il ne reste aucun membre éligible. Réinitialisez l'historique ou modifiez les options."
+  },
+  "pickerChooseCategory": {
+    "message": "Sélectionnez au moins une catégorie de membres."
+  },
+  "pickerLoadingAll": {
+    "message": "Chargement de la liste complète des membres…"
+  },
+  "pickerMemberListError": {
+    "message": "Impossible de vérifier que tous les membres sont listés. Réessayez lorsque la page aura fini de charger."
+  },
+  "pickerStorageError": {
+    "message": "Impossible d'enregistrer les réglages de tirage de cet espace."
   }
 }

@@ -147,3 +147,106 @@
   color: #198754;
   font-size: 16px;
 }
+
+.edplus-random-picker {
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  background: #fff;
+  color: #212529;
+}
+
+.edplus-random-picker h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.edplus-picker-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+
+.edplus-picker-categories legend {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.edplus-picker-categories label,
+.edplus-picker-replacement {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.edplus-picker-replacement {
+  margin: 0 0 10px;
+}
+
+.edplus-picker-animation {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 10px;
+}
+
+.membre.edplus-picker-highlighted,
+.membre.edplus-picker-winner {
+  position: relative;
+  z-index: 1;
+}
+
+.edplus-picker-highlighted .ed-card {
+  box-shadow: 0 0 0 3px #f0ad4e, 0 3px 12px rgba(0, 0, 0, 0.18);
+  transition: box-shadow 120ms ease;
+}
+
+.edplus-picker-winner .ed-card {
+  box-shadow: 0 0 0 4px #198754, 0 4px 16px rgba(25, 135, 84, 0.35);
+}
+
+.edplus-picker-draw,
+.edplus-picker-reset {
+  margin: 0 8px 8px 0;
+  padding: 6px 10px;
+  border: 1px solid #6c757d;
+  border-radius: 4px;
+  background: #f8f9fa;
+  color: #212529;
+  font: inherit;
+  cursor: pointer;
+}
+
+.edplus-picker-result {
+  min-height: 1.4em;
+  margin: 4px 0 10px;
+  font-weight: 600;
+}
+
+.edplus-picker-history {
+  margin-top: 6px;
+}
+
+.edplus-picker-history summary {
+  cursor: pointer;
+}
+
+.edplus-picker-history-list {
+  margin: 6px 0;
+  padding-left: 24px;
+}
+
+.edplus-picker-empty {
+  color: #6c757d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edplus-picker-highlighted .ed-card,
+  .edplus-picker-winner .ed-card {
+    transition: none;
+  }
+}

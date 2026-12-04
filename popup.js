@@ -81,8 +81,9 @@ function initializeFooter() {
   }
 }
 
-function showEnabledState(enabled) {
-  status.textContent = message(enabled ? "statusEnabled" : "statusDisabled");
+function showEnabledState() {
+  status.textContent = "";
+  status.hidden = true;
 }
 
 chrome.storage.local.get({ enabled: true, ctrlEnterSendEnabled: false }, function (settings) {
@@ -90,11 +91,12 @@ chrome.storage.local.get({ enabled: true, ctrlEnterSendEnabled: false }, functio
     toggle.disabled = true;
     ctrlEnterSendToggle.disabled = true;
     status.textContent = message("statusReadError");
+    status.hidden = false;
     return;
   }
   toggle.checked = settings.enabled !== false;
   ctrlEnterSendToggle.checked = settings.ctrlEnterSendEnabled === true;
-  showEnabledState(toggle.checked);
+  showEnabledState();
 });
 
 toggle.addEventListener("change", function () {
@@ -103,10 +105,11 @@ toggle.addEventListener("change", function () {
     if (chrome.runtime.lastError) {
       toggle.checked = !toggle.checked;
       status.textContent = message("statusSaveError");
+      status.hidden = false;
       toggle.disabled = false;
       return;
     }
-    showEnabledState(toggle.checked);
+    showEnabledState();
     toggle.disabled = false;
   });
 });
@@ -117,6 +120,7 @@ ctrlEnterSendToggle.addEventListener("change", function () {
     if (chrome.runtime.lastError) {
       ctrlEnterSendToggle.checked = !ctrlEnterSendToggle.checked;
       status.textContent = message("statusSaveError");
+      status.hidden = false;
       ctrlEnterSendToggle.disabled = false;
       return;
     }
@@ -130,7 +134,7 @@ chrome.storage.onChanged.addListener(function (changes, areaName) {
   }
   if (Object.prototype.hasOwnProperty.call(changes, "enabled")) {
     toggle.checked = changes.enabled.newValue !== false;
-    showEnabledState(toggle.checked);
+    showEnabledState();
   }
   if (Object.prototype.hasOwnProperty.call(changes, "ctrlEnterSendEnabled")) {
     ctrlEnterSendToggle.checked = changes.ctrlEnterSendEnabled.newValue === true;
@@ -183,6 +187,7 @@ function clearStoredData() {
       cancelResetButton.disabled = false;
       resetDialog.hidden = true;
       status.textContent = message("statusDeleteSuccess");
+      status.hidden = false;
       clearDataButton.focus();
     };
 

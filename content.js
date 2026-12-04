@@ -5,11 +5,31 @@
   const noteData = new WeakMap();
   const lastComputedAverages = new WeakMap();
   const originalAverages = new Map();
+  const pickerTypes = [
+    { id: "student", icon: "icon-ed_eleve", messageKey: "pickerStudents" },
+    { id: "parent", icon: "icon-ed_famille", messageKey: "pickerParents" },
+    { id: "teacher", icon: "icon-ed_enseignant", messageKey: "pickerTeachers" },
+    { id: "staff", icon: "icon-ed_personnel", messageKey: "pickerStaff" }
+  ];
+  const pickerStoragePrefix = "edplusRandomPicker:";
+  const requestedAllMembers = new Map();
+  let currentPath = location.pathname;
   let currentSection = getCurrentSection();
   let normalizeNotes = false;
   let hiddenWorkspaces = [];
   let ctrlEnterSendEnabled = false;
   let extensionEnabled = null;
+  let pickerWorkspaceId = null;
+  let pickerLoadGeneration = 0;
+  let pickerState = createDefaultPickerState();
+  let pickerStateLoaded = false;
+  let pickerStorageBusy = false;
+  let pickerStorageError = false;
+  let pickerAnimationError = false;
+  let pickerAnimationTimer = null;
+  let pickerAnimationToken = 0;
+  let pickerAnimationRunning = false;
+  let highlightedPickerCard = null;
   const storageChangesReceived = new Set();
   let recalculateTimer = null;
   let processing = false;
@@ -20,6 +40,83 @@
 
   function getCurrentSection() {
     return calculator.getPageSection(location.pathname);
+  }
+
+  function getCurrentWorkspaceId() {
+    const match = location.pathname.match(/\/EspacesTravail\/([^/]+)\/membres\/?$/i);
+    return match ? match[1] : null;
+  }
+
+  function createDefaultPickerState() {
+    return {
+      selectedTypes: pickerTypes.map(function (type) { return type.id; }),
+      putBackAfterDraw: false,
+      animateDraw: true,
+      drawHistory: []
+    };
+  }
+
+  function normalizePickerState(value) {
+    const defaults = createDefaultPickerState();
+    if (!value || typeof value !== "object") {
+      return defaults;
+    }
+    const selectedTypes = Array.isArray(value.selectedTypes)
+      ? pickerTypes.filter(function (type) {
+        return value.selectedTypes.includes(type.id);
+      }).map(function (type) { return type.id; })
+      : defaults.selectedTypes;
+    const drawHistory = Array.isArray(value.drawHistory)
+      ? value.drawHistory.filter(function (entry) {
+        return entry && typeof entry.id === "string" &&
+          typeof entry.name === "string" &&
+          pickerTypes.some(function (type) { return type.id === entry.type; });
+      }).map(function (entry) {
+        return {
+          id: entry.id,
+          name: entry.name,
+          type: entry.type,
+          timestamp: Number.isFinite(entry.timestamp) ? entry.timestamp : 0
+        };
+      })
+      : [];
+    return {
+      selectedTypes: selectedTypes,
+      putBackAfterDraw: value.putBackAfterDraw === true,
+      animateDraw: value.animateDraw !== false,
+      drawHistory: drawHistory
+    };
+  }
+
+  function getPickerStorageKey(workspaceId) {
+    return pickerStoragePrefix + workspaceId;
+  }
+
+  function loadPickerState() {
+    const workspaceId = getCurrentWorkspaceId();
+    if (!workspaceId || workspaceId === pickerWorkspaceId && pickerStateLoaded) {
+      return;
+    }
+    pickerWorkspaceId = workspaceId;
+    const generation = ++pickerLoadGeneration;
+    pickerState = createDefaultPickerState();
+    pickerStateLoaded = false;
+    pickerStorageBusy = false;
+    pickerStorageError = false;
+    chrome.storage.local.get([getPickerStorageKey(workspaceId)], function (values) {
+      if (pickerWorkspaceId !== workspaceId || generation !== pickerLoadGeneration) {
+        return;
+      }
+      if (chrome.runtime.lastError) {
+        pickerStorageError = true;
+        pickerStateLoaded = true;
+        console.error(message("pickerStorageError"), chrome.runtime.lastError);
+      } else {
+        pickerState = normalizePickerState(values[getPickerStorageKey(workspaceId)]);
+        pickerStateLoaded = true;
+      }
+      renderMemberPicker();
+    });
   }
 
   function parseDisplayedNumber(element) {
@@ -526,6 +623,413 @@
     }
   }
 
+  function getMemberListStatus(container) {
+    const members = container.querySelectorAll(".membre");
+    const navigation = container.querySelector("nav");
+    const range = navigation && navigation.textContent.match(/\((\d+)\s*-\s*(\d+)\s*\/\s*(\d+)\)/);
+    if (range) {
+      const first = Number(range[1]);
+      const last = Number(range[2]);
+      const total = Number(range[3]);
+      if (total === 0 || first === 1 && last >= total && members.length >= total) {
+        return "ready";
+      }
+    } else if (!navigation && members.length > 0) {
+      return "ready";
+    }
+
+    const allButton = Array.from(container.querySelectorAll("button")).find(function (button) {
+      const label = button.textContent.trim().toLocaleLowerCase();
+      const title = button.title.toLocaleLowerCase();
+      return label === "tous" || label === "all" ||
+        title.includes("tous les éléments") || title.includes("all possible");
+    });
+    const requestedAt = requestedAllMembers.get(pickerWorkspaceId);
+    if (allButton && !requestedAt) {
+      requestedAllMembers.set(pickerWorkspaceId, Date.now());
+      allButton.click();
+      window.setTimeout(renderMemberPicker, 0);
+      return "loading";
+    }
+    if (requestedAt && Date.now() - requestedAt > 7000) {
+      return "error";
+    }
+    return "loading";
+  }
+
+  function getWorkspaceMembers(container) {
+    const occurrences = new Map();
+    return Array.from(container.querySelectorAll(".membre")).flatMap(function (card) {
+      const type = pickerTypes.find(function (candidate) {
+        return card.querySelector("i." + candidate.icon);
+      });
+      const nameElement = card.querySelector(".ed-card p.text-bold") || card.querySelector(".ed-card p");
+      const name = nameElement ? nameElement.textContent.trim() : "";
+      if (!type || !name) {
+        return [];
+      }
+      const normalizedName = name.toLocaleLowerCase().replace(/\s+/g, " ");
+      const baseId = type.id + ":" + normalizedName;
+      const occurrence = (occurrences.get(baseId) || 0) + 1;
+      occurrences.set(baseId, occurrence);
+      return [{
+        id: baseId + ":" + occurrence,
+        name: name,
+        type: type.id,
+        card: card
+      }];
+    });
+  }
+
+  function createMemberPickerPanel() {
+    const panel = document.createElement("section");
+    panel.className = "edplus-random-picker";
+    panel.setAttribute("aria-label", message("pickerTitle"));
+
+    const heading = document.createElement("h3");
+    heading.textContent = message("pickerTitle");
+    panel.appendChild(heading);
+
+    const categories = document.createElement("fieldset");
+    categories.className = "edplus-picker-categories";
+    const legend = document.createElement("legend");
+    legend.textContent = message("pickerCategories");
+    categories.appendChild(legend);
+    pickerTypes.forEach(function (type) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.dataset.pickerType = type.id;
+      input.addEventListener("change", function () {
+        clearPickerCardHighlight();
+        const selectedTypes = Array.from(panel.querySelectorAll("[data-picker-type]:checked"))
+          .map(function (checkbox) { return checkbox.dataset.pickerType; });
+        persistPickerState(Object.assign({}, pickerState, { selectedTypes: selectedTypes }));
+      });
+      label.append(input, document.createTextNode(message(type.messageKey)));
+      categories.appendChild(label);
+    });
+    panel.appendChild(categories);
+
+    const replacementLabel = document.createElement("label");
+    replacementLabel.className = "edplus-picker-replacement";
+    const replacement = document.createElement("input");
+    replacement.type = "checkbox";
+    replacement.dataset.pickerReplacement = "";
+    replacement.addEventListener("change", function () {
+      persistPickerState(Object.assign({}, pickerState, {
+        putBackAfterDraw: replacement.checked
+      }));
+    });
+    replacementLabel.append(replacement, document.createTextNode(message("pickerPutBack")));
+    panel.appendChild(replacementLabel);
+
+    const animationLabel = document.createElement("label");
+    animationLabel.className = "edplus-picker-animation";
+    const animation = document.createElement("input");
+    animation.type = "checkbox";
+    animation.dataset.pickerAnimation = "";
+    animation.addEventListener("change", function () {
+      if (!animation.checked) {
+        clearPickerCardHighlight();
+      }
+      persistPickerState(Object.assign({}, pickerState, {
+        animateDraw: animation.checked
+      }));
+    });
+    animationLabel.append(animation, document.createTextNode(message("pickerAnimate")));
+    panel.appendChild(animationLabel);
+
+    const drawButton = document.createElement("button");
+    drawButton.type = "button";
+    drawButton.className = "edplus-picker-draw";
+    drawButton.textContent = message("pickerDraw");
+    drawButton.addEventListener("click", drawRandomMember);
+    panel.appendChild(drawButton);
+
+    const result = document.createElement("p");
+    result.className = "edplus-picker-result";
+    result.setAttribute("role", "status");
+    panel.appendChild(result);
+
+    const history = document.createElement("details");
+    history.className = "edplus-picker-history";
+    const summary = document.createElement("summary");
+    const historyList = document.createElement("ol");
+    historyList.className = "edplus-picker-history-list";
+    history.append(summary, historyList);
+    panel.appendChild(history);
+
+    const resetButton = document.createElement("button");
+    resetButton.type = "button";
+    resetButton.className = "edplus-picker-reset";
+    resetButton.textContent = message("pickerResetHistory");
+    resetButton.addEventListener("click", function () {
+      clearPickerCardHighlight();
+      persistPickerState(Object.assign({}, pickerState, { drawHistory: [] }));
+    });
+    panel.appendChild(resetButton);
+    return panel;
+  }
+
+  function persistPickerState(updated) {
+    if (!pickerWorkspaceId || !pickerStateLoaded || pickerStorageBusy) {
+      return;
+    }
+    const workspaceId = pickerWorkspaceId;
+    const previous = pickerState;
+    pickerState = normalizePickerState(updated);
+    pickerStorageBusy = true;
+    pickerStorageError = false;
+    renderMemberPicker();
+    const storageKey = getPickerStorageKey(workspaceId);
+    chrome.storage.local.set({ [storageKey]: pickerState }, function () {
+      if (pickerWorkspaceId !== workspaceId) {
+        if (chrome.runtime.lastError) {
+          console.error(message("pickerStorageError"), chrome.runtime.lastError);
+        }
+        return;
+      }
+      pickerStorageBusy = false;
+      if (chrome.runtime.lastError) {
+        pickerState = previous;
+        pickerStorageError = true;
+        console.error(message("pickerStorageError"), chrome.runtime.lastError);
+      }
+      renderMemberPicker();
+    });
+  }
+
+  function randomArrayIndex(length) {
+    const range = 0x100000000;
+    const limit = range - range % length;
+    const values = new Uint32Array(1);
+    do {
+      globalThis.crypto.getRandomValues(values);
+    } while (values[0] >= limit);
+    return values[0] % length;
+  }
+
+  function clearPickerCardHighlight() {
+    if (highlightedPickerCard) {
+      highlightedPickerCard.classList.remove("edplus-picker-highlighted", "edplus-picker-winner");
+      highlightedPickerCard = null;
+    }
+  }
+
+  function highlightPickerCard(card, isWinner) {
+    clearPickerCardHighlight();
+    highlightedPickerCard = card;
+    card.classList.add(isWinner ? "edplus-picker-winner" : "edplus-picker-highlighted");
+    const reduceMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "center"
+    });
+  }
+
+  function cancelPickerAnimation() {
+    pickerAnimationToken += 1;
+    if (pickerAnimationTimer !== null) {
+      clearTimeout(pickerAnimationTimer);
+      pickerAnimationTimer = null;
+    }
+    pickerAnimationRunning = false;
+    clearPickerCardHighlight();
+  }
+
+  function savePickerDraw(member) {
+    persistPickerState(Object.assign({}, pickerState, {
+      drawHistory: pickerState.drawHistory.concat({
+        id: member.id,
+        name: member.name,
+        type: member.type,
+        timestamp: Date.now()
+      })
+    }));
+  }
+
+  function animatePickerDraw(available, winner) {
+    const intermediateCount = 6 + randomArrayIndex(5);
+    const sequence = calculator.createDrawSequence(
+      available,
+      winner,
+      intermediateCount,
+      randomArrayIndex
+    );
+    const token = ++pickerAnimationToken;
+    let index = 0;
+    pickerAnimationRunning = true;
+    pickerAnimationError = false;
+    renderMemberPicker();
+
+    function advance() {
+      if (token !== pickerAnimationToken) {
+        return;
+      }
+      const current = sequence[index];
+      if (!current.card || !current.card.isConnected) {
+        cancelPickerAnimation();
+        pickerAnimationError = true;
+        renderMemberPicker();
+        return;
+      }
+      const isWinner = index === sequence.length - 1;
+      highlightPickerCard(current.card, isWinner);
+      if (isWinner) {
+        pickerAnimationTimer = null;
+        pickerAnimationRunning = false;
+        savePickerDraw(winner);
+        return;
+      }
+      index += 1;
+      const progress = index / (sequence.length - 1);
+      pickerAnimationTimer = window.setTimeout(
+        advance,
+        Math.round(300 + 1000 * progress * progress)
+      );
+    }
+
+    advance();
+  }
+
+  function drawRandomMember() {
+    if (!pickerStateLoaded || pickerStorageBusy || pickerAnimationRunning) {
+      return;
+    }
+    pickerAnimationError = false;
+    clearPickerCardHighlight();
+    const container = document.querySelector("#encart-membres");
+    if (!container || getMemberListStatus(container) !== "ready") {
+      renderMemberPicker();
+      return;
+    }
+    const members = getWorkspaceMembers(container);
+    const drawnIds = pickerState.drawHistory.map(function (entry) { return entry.id; });
+    const available = calculator.getAvailableMembers(
+      members,
+      pickerState.selectedTypes,
+      drawnIds,
+      pickerState.putBackAfterDraw
+    );
+    if (available.length === 0) {
+      renderMemberPicker();
+      return;
+    }
+    const member = available[randomArrayIndex(available.length)];
+    if (pickerState.animateDraw && available.length > 1) {
+      animatePickerDraw(available, member);
+      return;
+    }
+    if (pickerState.animateDraw) {
+      highlightPickerCard(member.card, true);
+    }
+    savePickerDraw(member);
+  }
+
+  function renderMemberPicker() {
+    if (!extensionEnabled || currentSection !== "members") {
+      return;
+    }
+    const container = document.querySelector("#encart-membres");
+    if (!container) {
+      return;
+    }
+    const listStatus = getMemberListStatus(container);
+    let panel = container.querySelector(":scope > .edplus-random-picker");
+    if (!panel) {
+      panel = createMemberPickerPanel();
+      container.insertBefore(panel, container.firstChild);
+    }
+
+    const ready = listStatus === "ready";
+    const members = ready ? getWorkspaceMembers(container) : [];
+    const drawnIds = pickerState.drawHistory.map(function (entry) { return entry.id; });
+    const available = calculator.getAvailableMembers(
+      members,
+      pickerState.selectedTypes,
+      drawnIds,
+      pickerState.putBackAfterDraw
+    );
+    const disabled = !pickerStateLoaded || pickerStorageBusy || pickerStorageError ||
+      pickerAnimationRunning || !ready;
+
+    panel.querySelector("h3").textContent = message("pickerTitle");
+    panel.setAttribute("aria-label", message("pickerTitle"));
+    panel.querySelector("legend").textContent = message("pickerCategories");
+    pickerTypes.forEach(function (type) {
+      const checkbox = panel.querySelector('[data-picker-type="' + type.id + '"]');
+      checkbox.checked = pickerState.selectedTypes.includes(type.id);
+      checkbox.disabled = disabled;
+      checkbox.parentElement.lastChild.textContent = message(type.messageKey);
+    });
+    const replacement = panel.querySelector("[data-picker-replacement]");
+    replacement.checked = pickerState.putBackAfterDraw;
+    replacement.disabled = disabled;
+    replacement.parentElement.lastChild.textContent = message("pickerPutBack");
+    const animation = panel.querySelector("[data-picker-animation]");
+    animation.checked = pickerState.animateDraw;
+    animation.disabled = disabled;
+    animation.parentElement.lastChild.textContent = message("pickerAnimate");
+
+    const drawButton = panel.querySelector(".edplus-picker-draw");
+    drawButton.textContent = message("pickerDraw");
+    drawButton.disabled = disabled || pickerState.selectedTypes.length === 0 || available.length === 0;
+    const resetButton = panel.querySelector(".edplus-picker-reset");
+    resetButton.textContent = message("pickerResetHistory");
+    resetButton.disabled = !pickerStateLoaded || pickerStorageBusy || pickerAnimationRunning ||
+      pickerState.drawHistory.length === 0;
+
+    const result = panel.querySelector(".edplus-picker-result");
+    if (pickerStorageError) {
+      result.textContent = message("pickerStorageError");
+    } else if (pickerAnimationError) {
+      result.textContent = message("pickerAnimationError");
+    } else if (pickerAnimationRunning) {
+      result.textContent = message("pickerAnimating");
+    } else if (listStatus === "loading") {
+      result.textContent = message("pickerLoadingAll");
+    } else if (listStatus === "error") {
+      result.textContent = message("pickerMemberListError");
+    } else if (!pickerStateLoaded) {
+      result.textContent = "";
+    } else if (pickerState.selectedTypes.length === 0) {
+      result.textContent = message("pickerChooseCategory");
+    } else if (available.length === 0) {
+      result.textContent = message("pickerNoCandidates");
+    } else if (pickerState.drawHistory.length > 0) {
+      result.textContent = message(
+        "pickerLastDraw",
+        pickerState.drawHistory[pickerState.drawHistory.length - 1].name
+      );
+    } else {
+      result.textContent = "";
+    }
+
+    const historySummary = panel.querySelector(".edplus-picker-history summary");
+    historySummary.textContent = message("pickerHistory", String(pickerState.drawHistory.length));
+    const historyList = panel.querySelector(".edplus-picker-history-list");
+    const historySignature = JSON.stringify(pickerState.drawHistory);
+    if (historyList.dataset.signature !== historySignature) {
+      historyList.dataset.signature = historySignature;
+      historyList.replaceChildren();
+      if (pickerState.drawHistory.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "edplus-picker-empty";
+        empty.textContent = message("pickerEmptyHistory");
+        historyList.appendChild(empty);
+      } else {
+        pickerState.drawHistory.forEach(function (entry) {
+          const item = document.createElement("li");
+          const type = pickerTypes.find(function (candidate) { return candidate.id === entry.type; });
+          item.textContent = entry.name + " (" + message(type.messageKey) + ")";
+          historyList.appendChild(item);
+        });
+      }
+    }
+  }
+
   function restoreWorkspaceDisplay() {
     getWorkspaceCards().forEach(function (workspace) {
       workspace.card.hidden = false;
@@ -563,6 +1067,11 @@
   function cleanupPage() {
     pageObserver.disconnect();
     clearTimeout(recalculateTimer);
+    cancelPickerAnimation();
+    pickerAnimationError = false;
+    if (pickerWorkspaceId) {
+      requestedAllMembers.delete(pickerWorkspaceId);
+    }
 
     document.querySelectorAll(
       ".tableReleve td.notes button.note, .tableReleve td.notes [data-edplus-temp-note]"
@@ -575,6 +1084,9 @@
     document.querySelectorAll(
       ".edplus-temp-note, .edplus-remove-note, .edplus-add-note, .edplus-note-form, .edplus-scale-toggle"
     ).forEach(function (element) {
+      element.remove();
+    });
+    document.querySelectorAll(".edplus-random-picker").forEach(function (element) {
       element.remove();
     });
     restoreWorkspaceDisplay();
@@ -592,16 +1104,24 @@
     if (currentSection === "workspaces") {
       renderWorkspaceControls();
       pageObserver.observe(document.body, { childList: true, subtree: true });
+      return;
+    }
+    if (currentSection === "members") {
+      loadPickerState();
+      renderMemberPicker();
+      pageObserver.observe(document.body, { childList: true, subtree: true });
     }
   }
 
   function syncPageSection() {
     const nextSection = getCurrentSection();
-    if (nextSection === currentSection) {
+    const nextPath = location.pathname;
+    if (nextSection === currentSection && nextPath === currentPath) {
       return;
     }
     cleanupPage();
     currentSection = nextSection;
+    currentPath = nextPath;
     if (extensionEnabled) {
       refreshPageControls();
     }
@@ -630,24 +1150,30 @@
       return;
     }
     syncPageSection();
-    if (!extensionEnabled || !["notes", "workspaces"].includes(currentSection)) {
+    if (!extensionEnabled || !["notes", "workspaces", "members"].includes(currentSection)) {
       return;
     }
     const relevant = mutations.some(function (mutation) {
       const target = mutation.target.nodeType === Node.ELEMENT_NODE
         ? mutation.target
         : mutation.target.parentElement;
-      return !target || !target.closest(".edplus-note-form, .edplus-add-note, .edplus-remove-note");
+      return !target || !target.closest(
+        ".edplus-note-form, .edplus-add-note, .edplus-remove-note, .edplus-random-picker"
+      );
     });
     if (relevant) {
       if (currentSection === "notes") {
         addControls();
         addScaleToggle();
         renderWorkspaceControls();
-      } else {
+      } else if (currentSection === "workspaces") {
         renderWorkspaceControls();
+      } else {
+        renderMemberPicker();
       }
-      scheduleRecalculation();
+      if (currentSection === "notes") {
+        scheduleRecalculation();
+      }
     }
   });
 
@@ -693,6 +1219,19 @@
       storageChangesReceived.add("enabled");
       setExtensionEnabled(changes.enabled.newValue !== false);
     }
+    Object.keys(changes).forEach(function (key) {
+      if (!key.startsWith(pickerStoragePrefix) ||
+          key !== getPickerStorageKey(pickerWorkspaceId)) {
+        return;
+      }
+      pickerLoadGeneration += 1;
+      pickerState = normalizePickerState(changes[key].newValue);
+      pickerStateLoaded = true;
+      pickerStorageError = false;
+      if (extensionEnabled && currentSection === "members") {
+        renderMemberPicker();
+      }
+    });
   });
 
   chrome.storage.local.get({

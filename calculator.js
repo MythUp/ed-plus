@@ -88,7 +88,51 @@
     if (/\/E\/[^/]+\/Messagerie\/Compose$/i.test(path)) {
       return "compose";
     }
+    if (/\/E\/[^/]+\/EspacesTravail\/[^/]+\/membres$/i.test(path)) {
+      return "members";
+    }
     return "other";
+  }
+
+  function getAvailableMembers(members, selectedTypes, drawnIds, putBackAfterDraw) {
+    const drawn = new Set(drawnIds);
+    return members.filter(function (member) {
+      return selectedTypes.includes(member.type) &&
+        (putBackAfterDraw || !drawn.has(member.id));
+    });
+  }
+
+  function createDrawSequence(members, winner, intermediateCount, randomIndex) {
+    const sequence = [];
+    let previousId = null;
+    for (let index = 0; index < intermediateCount; index += 1) {
+      let candidates;
+      if (index === intermediateCount - 1) {
+        candidates = members.filter(function (member) {
+          return member.id !== winner.id;
+        });
+        const differentFromPrevious = candidates.filter(function (member) {
+          return member.id !== previousId;
+        });
+        if (differentFromPrevious.length > 0) {
+          candidates = differentFromPrevious;
+        }
+      } else {
+        candidates = members.filter(function (member) {
+          return member.id !== previousId;
+        });
+        if (candidates.length === 0) {
+          candidates = members;
+        }
+      }
+      if (candidates.length === 0) {
+        candidates = members;
+      }
+      const selected = candidates[randomIndex(candidates.length)];
+      sequence.push(selected);
+      previousId = selected.id;
+    }
+    return sequence.concat(winner);
   }
 
   const api = {
@@ -97,7 +141,9 @@
     calculateSubjectAverage: calculateSubjectAverage,
     calculateGeneralAverage: calculateGeneralAverage,
     formatAverage: formatAverage,
-    getPageSection: getPageSection
+    getPageSection: getPageSection,
+    getAvailableMembers: getAvailableMembers,
+    createDrawSequence: createDrawSequence
   };
 
   if (typeof module !== "undefined" && module.exports) {

@@ -48,5 +48,52 @@ test("detects Notes and Workspaces sections from the current SPA route", functio
   assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/"), "workspaces");
   assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/941"), "other");
   assert.equal(calculator.getPageSection("/E/1410/Messagerie/Compose"), "compose");
+  assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/998/membres"), "members");
   assert.equal(calculator.getPageSection("/E/1410/Messagerie"), "other");
+});
+
+test("filters random-draw candidates by category and prior draws", function () {
+  const members = [
+    { id: "student-1", type: "student" },
+    { id: "parent-1", type: "parent" },
+    { id: "student-2", type: "student" }
+  ];
+  assert.deepEqual(calculator.getAvailableMembers(
+    members,
+    ["student"],
+    ["student-1"],
+    false
+  ), [{ id: "student-2", type: "student" }]);
+  assert.deepEqual(calculator.getAvailableMembers(
+    members,
+    ["student"],
+    ["student-1"],
+    true
+  ), [members[0], members[2]]);
+});
+
+test("random draw animation has a variable path and always ends on the selected member", function () {
+  const members = [
+    { id: "student-1" },
+    { id: "student-2" },
+    { id: "student-3" }
+  ];
+  const winner = members[2];
+  const sequence = calculator.createDrawSequence(
+    members,
+    winner,
+    4,
+    function (length) { return length - 1; }
+  );
+  assert.equal(sequence.length, 5);
+  assert.equal(sequence[sequence.length - 1], winner);
+  assert.notEqual(sequence[sequence.length - 2], winner);
+  const longerSequence = calculator.createDrawSequence(
+    members,
+    winner,
+    8,
+    function (length) { return length - 1; }
+  );
+  assert.equal(longerSequence.length, 9);
+  assert.ok(longerSequence.every(function (member) { return members.includes(member); }));
 });

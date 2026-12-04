@@ -3,7 +3,7 @@
     "message": "ED+"
   },
   "extensionDescription": {
-    "message": "Recalculates EcoleDirecte averages from visible grades and lets you add temporary grades."
+    "message": "Recalculates visible EcoleDirecte grades, adds temporary grades and picks workspace members at random."
   },
   "popupTitle": {
     "message": "ED+"
@@ -13,15 +13,6 @@
   },
   "ctrlEnterSendToggle": {
     "message": "Send messages with Ctrl+Enter"
-  },
-  "loadingSettings": {
-    "message": "Loading settings..."
-  },
-  "statusEnabled": {
-    "message": "Enabled"
-  },
-  "statusDisabled": {
-    "message": "Disabled"
   },
   "statusReadError": {
     "message": "Could not read the extension setting."
@@ -33,13 +24,13 @@
     "message": "Clear saved data"
   },
   "clearDataHelp": {
-    "message": "Clears saved preferences and restores hidden workspaces."
+    "message": "Clears saved preferences, hidden workspaces and member draw history."
   },
   "resetDialogTitle": {
     "message": "Clear saved data?"
   },
   "resetDialogMessage": {
-    "message": "This resets saved preferences and restores all hidden workspaces."
+    "message": "This resets saved preferences and member draw history, and restores all hidden workspaces."
   },
   "cancelButton": {
     "message": "Cancel"
@@ -130,5 +121,65 @@
   },
   "settingsReadError": {
     "message": "ED+: could not read extension settings."
+  },
+  "pickerTitle": {
+    "message": "Random member picker"
+  },
+  "pickerCategories": {
+    "message": "Include"
+  },
+  "pickerStudents": {
+    "message": "Students"
+  },
+  "pickerParents": {
+    "message": "Parents"
+  },
+  "pickerTeachers": {
+    "message": "Teachers"
+  },
+  "pickerStaff": {
+    "message": "Staff / administration"
+  },
+  "pickerPutBack": {
+    "message": "Put drawn members back in the pool"
+  },
+  "pickerAnimate": {
+    "message": "Animate the draw"
+  },
+  "pickerAnimating": {
+    "message": "Drawing…"
+  },
+  "pickerAnimationError": {
+    "message": "The member list changed during the animation. Please draw again."
+  },
+  "pickerDraw": {
+    "message": "Draw a person"
+  },
+  "pickerHistory": {
+    "message": "Draw history ($1)"
+  },
+  "pickerResetHistory": {
+    "message": "Reset history"
+  },
+  "pickerEmptyHistory": {
+    "message": "No one has been drawn yet."
+  },
+  "pickerLastDraw": {
+    "message": "Drawn: $1"
+  },
+  "pickerNoCandidates": {
+    "message": "No eligible members remain. Reset the history or change the options."
+  },
+  "pickerChooseCategory": {
+    "message": "Select at least one member category."
+  },
+  "pickerLoadingAll": {
+    "message": "Loading the complete member list…"
+  },
+  "pickerMemberListError": {
+    "message": "Could not verify that all members are listed. Try again after the page finishes loading."
+  },
+  "pickerStorageError": {
+    "message": "Could not save this workspace's draw settings."
   }
 }

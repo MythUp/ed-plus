@@ -1,4 +1,4 @@
-# ED+ - EcoleDirecte helper
+# ED+
 
 Chrome Manifest V3 extension that recalculates averages from the visible DOM on EcoleDirecte Grades pages and lets you hide workspaces. It does not call EcoleDirecte APIs or transmit personal data.
 
@@ -14,7 +14,8 @@ ED+ is an independent project and is not affiliated with Aplim (the company) or 
 6. On the Workspaces page, use **×** to hide a workspace. The **Hidden workspaces** menu under **Other workspaces** contains restore buttons. The list is stored locally.
 7. Click **+** beside a subject's grades to add a temporary grade. Enter the grade, maximum and coefficient. It remains until the page is reloaded or the extension is disabled.
 8. Enable **Send messages with Ctrl+Enter** in the popup to submit a message from its compose form with Ctrl+Enter. This preference is off by default and requires the extension to be enabled.
-9. **Clear saved data** in the popup resets saved preferences and restores hidden workspaces.
+9. On a workspace's **Members** page, use the random picker to select member categories, choose whether drawn members return to the pool, and toggle the card-highlight animation. When enabled, it scrolls through a random-length sequence of eligible members before stopping at the selected person. Settings and draw history are stored locally for each workspace. The picker selects from the full member list.
+10. **Clear saved data** in the popup resets saved preferences and restores hidden workspaces.
 
 The extension ignores non-significant grades displayed in parentheses and uses grade and subject coefficients.
 

@@ -46,6 +46,15 @@ test("popup and README disclose no affiliation with Aplim or EcoleDirecte", func
   assert.match(readme, /not affiliated with Aplim.*EcoleDirecte/);
 });
 
+test("popup does not display redundant enabled or disabled status text", function () {
+  const popup = fs.readFileSync(path.join(root, "popup.html"), "utf8");
+  assert.doesNotMatch(popup, /statusEnabled|statusDisabled/);
+  assert.equal(english.statusEnabled, undefined);
+  assert.equal(english.statusDisabled, undefined);
+  assert.equal(french.statusEnabled, undefined);
+  assert.equal(french.statusDisabled, undefined);
+});
+
 test("content script is available to track client-side navigation across EcoleDirecte", function () {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   assert.ok(manifest.content_scripts.some(function (entry) {
