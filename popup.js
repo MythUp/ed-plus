@@ -5,7 +5,8 @@ const ctrlEnterSendToggle = document.getElementById("ctrl-enter-send-enabled");
 const featureToggles = [
   { element: document.getElementById("notes-enabled"), key: "notesEnabled" },
   { element: document.getElementById("workspace-hiding-enabled"), key: "workspaceHidingEnabled" },
-  { element: document.getElementById("random-picker-enabled"), key: "randomPickerEnabled" }
+  { element: document.getElementById("random-picker-enabled"), key: "randomPickerEnabled" },
+  { element: document.getElementById("homework-attachments-enabled"), key: "homeworkAttachmentsEnabled" }
 ];
 const moduleResetButtons = [
   {
@@ -29,7 +30,8 @@ const activationStorageKeys = new Set([
   "ctrlEnterSendEnabled",
   "notesEnabled",
   "workspaceHidingEnabled",
-  "randomPickerEnabled"
+  "randomPickerEnabled",
+  "homeworkAttachmentsEnabled"
 ]);
 const pickerStoragePrefix = "edplusRandomPicker:";
 const status = document.getElementById("status");
@@ -161,7 +163,8 @@ chrome.storage.local.get({
   ctrlEnterSendEnabled: false,
   notesEnabled: true,
   workspaceHidingEnabled: true,
-  randomPickerEnabled: true
+  randomPickerEnabled: true,
+  homeworkAttachmentsEnabled: true
 }, function (settings) {
   if (chrome.runtime.lastError) {
     toggle.disabled = true;

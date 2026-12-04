@@ -3,7 +3,7 @@
     "message": "ED+"
   },
   "extensionDescription": {
-    "message": "Recalculates visible EcoleDirecte grades, adds temporary grades and picks workspace members at random."
+    "message": "Recalculates visible EcoleDirecte grades, adds temporary grades, downloads Homework attachments and picks workspace members at random."
   },
   "popupTitle": {
     "message": "ED+"
@@ -22,6 +22,9 @@
   },
   "randomPickerToggle": {
     "message": "Random member picker"
+  },
+  "homeworkAttachmentsToggle": {
+    "message": "Download all attachments"
   },
   "ctrlEnterSendToggle": {
     "message": "Send messages with Ctrl+Enter"
@@ -211,5 +214,20 @@
   },
   "pickerStorageError": {
     "message": "Could not save this workspace's draw settings."
+  },
+  "attachmentsDownloadAll": {
+    "message": "Download all"
+  },
+  "attachmentsDownloadAllTitle": {
+    "message": "Download all attachments"
+  },
+  "attachmentsPreparing": {
+    "message": "Preparing the archive…"
+  },
+  "attachmentsArchiveStarted": {
+    "message": "Archive download started"
+  },
+  "attachmentsDownloadError": {
+    "message": "Download failed. Click to try again."
   }
 }

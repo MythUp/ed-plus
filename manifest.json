@@ -1,17 +1,30 @@
 {
   "manifest_version": 3,
+  "minimum_chrome_version": "116",
   "default_locale": "en",
   "name": "__MSG_extensionName__",
   "version": "1.0.0",
   "author": ["MythUp"],
   "homepage_url": "https://github.com/MythUp/ed-plus",
   "description": "__MSG_extensionDescription__",
-  "permissions": ["storage"],
+  "permissions": ["storage", "downloads", "offscreen"],
+  "host_permissions": ["https://api.ecoledirecte.com/*"],
   "action": {
     "default_title": "__MSG_extensionName__",
     "default_popup": "popup.html"
   },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
+    {
+      "matches": [
+        "https://www.ecoledirecte.com/*"
+      ],
+      "js": ["download-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
     {
       "matches": [
         "https://www.ecoledirecte.com/*"

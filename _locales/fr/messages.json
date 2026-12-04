@@ -3,7 +3,7 @@
     "message": "ED+"
   },
   "extensionDescription": {
-    "message": "Recalcule les notes visibles, ajoute des notes temporaires et tire au sort des membres d'un espace EcoleDirecte."
+    "message": "Recalcule les notes visibles, ajoute des notes temporaires, télécharge les pièces jointes du cahier de textes et tire au sort des membres d'un espace EcoleDirecte."
   },
   "popupTitle": {
     "message": "ED+"
@@ -22,6 +22,9 @@
   },
   "randomPickerToggle": {
     "message": "Tirage aléatoire des membres"
+  },
+  "homeworkAttachmentsToggle": {
+    "message": "Télécharger toutes les pièces jointes"
   },
   "ctrlEnterSendToggle": {
     "message": "Envoyer un message avec Ctrl+Entrée"
@@ -211,5 +214,20 @@
   },
   "pickerStorageError": {
     "message": "Impossible d'enregistrer les réglages de tirage de cet espace."
+  },
+  "attachmentsDownloadAll": {
+    "message": "Tout télécharger"
+  },
+  "attachmentsDownloadAllTitle": {
+    "message": "Télécharger toutes les pièces jointes"
+  },
+  "attachmentsPreparing": {
+    "message": "Préparation de l’archive…"
+  },
+  "attachmentsArchiveStarted": {
+    "message": "Téléchargement de l’archive lancé"
+  },
+  "attachmentsDownloadError": {
+    "message": "Échec du téléchargement. Cliquez pour réessayer."
   }
 }

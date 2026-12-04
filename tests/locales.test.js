@@ -60,20 +60,31 @@ test("popup exposes independent controls for notes, workspace hiding and random 
   assert.match(popup, /id="notes-enabled"/);
   assert.match(popup, /id="workspace-hiding-enabled"/);
   assert.match(popup, /id="random-picker-enabled"/);
+  assert.match(popup, /id="homework-attachments-enabled"/);
   assert.match(popup, /data-clear-module="notes"/);
   assert.match(popup, /data-clear-module="workspaces"/);
   assert.match(popup, /data-clear-module="picker"/);
   assert.ok(english.notesFeatureToggle);
   assert.ok(english.workspaceHidingToggle);
   assert.ok(english.randomPickerToggle);
+  assert.ok(english.homeworkAttachmentsToggle);
   assert.ok(french.notesFeatureToggle);
   assert.ok(french.workspaceHidingToggle);
   assert.ok(french.randomPickerToggle);
+  assert.ok(french.homeworkAttachmentsToggle);
 });
 
 test("content script is available to track client-side navigation across EcoleDirecte", function () {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  assert.ok(Number(manifest.minimum_chrome_version) >= 116);
   assert.ok(manifest.content_scripts.some(function (entry) {
     return entry.matches.includes("https://www.ecoledirecte.com/*");
+  }));
+  assert.equal(manifest.background.service_worker, "background.js");
+  assert.ok(manifest.host_permissions.includes("https://api.ecoledirecte.com/*"));
+  assert.ok(manifest.permissions.includes("downloads"));
+  assert.ok(manifest.permissions.includes("offscreen"));
+  assert.ok(manifest.content_scripts.some(function (entry) {
+    return entry.world === "MAIN" && entry.js.includes("download-bridge.js");
   }));
 });

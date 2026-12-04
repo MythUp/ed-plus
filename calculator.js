@@ -91,6 +91,9 @@
     if (/\/E\/[^/]+\/EspacesTravail\/[^/]+\/membres$/i.test(path)) {
       return "members";
     }
+    if (/\/E\/[^/]+\/CahierDeTexte$/i.test(path)) {
+      return "homework";
+    }
     return "other";
   }
 

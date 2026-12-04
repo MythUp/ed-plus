@@ -21,6 +21,7 @@
   let notesEnabled = true;
   let workspaceHidingEnabled = true;
   let randomPickerEnabled = true;
+  let homeworkAttachmentsEnabled = true;
   let extensionEnabled = null;
   let pickerWorkspaceId = null;
   let pickerLoadGeneration = 0;
@@ -1094,6 +1095,227 @@
     });
   }
 
+  function cleanupAttachmentDownloadButtons() {
+    document.querySelectorAll(".edplus-download-all").forEach(function (element) {
+      element.remove();
+    });
+  }
+
+  function updateAttachmentDownloadButtons() {
+    document.querySelectorAll(".ed-cdt-documents").forEach(function (container) {
+      const attachmentButtons = container.querySelectorAll("ul.list-elem > li button[edlightbox]");
+      const downloadButton = container.querySelector(".edplus-download-all");
+      if (attachmentButtons.length === 0) {
+        if (downloadButton) {
+          downloadButton.remove();
+        }
+        return;
+      }
+      if (downloadButton) {
+        return;
+      }
+
+      const header = container.querySelector(".d-flex.gap-2.justify-content-between.align-items-center");
+      const actions = header && header.lastElementChild;
+      if (!actions) {
+        return;
+      }
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn-sm btn-outline-primary edplus-download-all";
+      button.textContent = message("attachmentsDownloadAll");
+      button.title = message("attachmentsDownloadAllTitle");
+      button.setAttribute("aria-label", message("attachmentsDownloadAllTitle"));
+      button.setAttribute("aria-live", "polite");
+      button.addEventListener("click", function () {
+        downloadAllAttachments(container, button);
+      });
+      actions.appendChild(button);
+    });
+  }
+
+  function createAttachmentFormCapture(batchId, expectedCount) {
+    let resolveCapture;
+    let rejectCapture;
+    let timeoutId = null;
+    let completed = false;
+    const forms = [];
+    const promise = new Promise(function (resolve, reject) {
+      resolveCapture = resolve;
+      rejectCapture = reject;
+    });
+
+    function finish(error) {
+      if (completed) {
+        return;
+      }
+      completed = true;
+      window.clearTimeout(timeoutId);
+      window.removeEventListener("message", onMessage);
+      if (error) {
+        rejectCapture(error);
+      } else {
+        resolveCapture(forms);
+      }
+    }
+
+    function onMessage(event) {
+      const data = event.data;
+      if (event.source !== window || event.origin !== location.origin ||
+          !data || data.channel !== "edplus-attachment-download" ||
+          data.batchId !== batchId || typeof data.filename !== "string" ||
+          !Array.isArray(data.fields) ||
+          !data.fields.every(function (field) {
+            return Array.isArray(field) && field.length === 2 &&
+              typeof field[0] === "string" && typeof field[1] === "string";
+          })) {
+        return;
+      }
+      forms.push({ filename: data.filename, fields: data.fields });
+      if (forms.length === expectedCount) {
+        finish();
+      }
+    }
+
+    window.addEventListener("message", onMessage);
+    timeoutId = window.setTimeout(function () {
+      finish(new Error("Timed out while collecting attachment requests."));
+    }, 10000);
+
+    return {
+      promise: promise,
+      dispose: function () {
+        if (!completed) {
+          completed = true;
+          window.clearTimeout(timeoutId);
+          window.removeEventListener("message", onMessage);
+        }
+      }
+    };
+  }
+
+  function getAttachmentArchiveMetadata(container) {
+    const card = container.closest(".card.ed-card");
+    const day = container.closest(".encartJour");
+    const subjectHeading = card && card.querySelector("h3");
+    const dateHeading = day && Array.from(day.children).find(function (element) {
+      return /^H[1-6]$/.test(element.tagName);
+    });
+    const subject = subjectHeading ? subjectHeading.textContent.trim() : "";
+    const date = dateHeading ? dateHeading.textContent.trim() : "";
+    if (!subject || !date) {
+      throw new Error("The subject or date could not be read from the homework entry.");
+    }
+    return { subject: subject, date: date };
+  }
+
+  function sendAttachmentArchive(files, metadata) {
+    return new Promise(function (resolve, reject) {
+      chrome.runtime.sendMessage({
+        type: "edplus-attachments:create",
+        files: files,
+        subject: metadata.subject,
+        date: metadata.date
+      }, function (response) {
+        if (chrome.runtime.lastError) {
+          reject(new Error(chrome.runtime.lastError.message));
+        } else if (!response || response.ok !== true) {
+          reject(new Error(response && response.error ||
+            "The attachment archive could not be created."));
+        } else {
+          resolve(response);
+        }
+      });
+    });
+  }
+
+  function createAttachmentBatchId() {
+    const values = new Uint32Array(4);
+    crypto.getRandomValues(values);
+    return Array.from(values).map(function (value) {
+      return value.toString(16);
+    }).join("-");
+  }
+
+  async function downloadAllAttachments(container, button) {
+    const attachmentButtons = Array.from(
+      container.querySelectorAll("ul.list-elem > li button[edlightbox]")
+    );
+    if (attachmentButtons.length === 0) {
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = message("attachmentsPreparing");
+    const root = document.documentElement;
+    const batchId = createAttachmentBatchId();
+    const formCapture = createAttachmentFormCapture(batchId, attachmentButtons.length);
+    const openedModals = [];
+    const closedModals = new WeakSet();
+    try {
+      for (let index = 0; index < attachmentButtons.length; index += 1) {
+        root.setAttribute("data-edplus-attachment-batch", batchId);
+        root.setAttribute(
+          "data-edplus-attachment-name",
+          attachmentButtons[index].innerText.trim() || "piece-jointe-" + (index + 1)
+        );
+        const modalCount = document.querySelectorAll("modal-container").length;
+        attachmentButtons[index].click();
+        const modals = document.querySelectorAll("modal-container");
+        const modal = modals[modals.length - 1];
+        if (!modal || modals.length <= modalCount) {
+          throw new Error("The attachment preview did not open");
+        }
+        openedModals.push(modal);
+
+        const downloadControl = modal.querySelector("ed-lightbox-modal [edtelechargement]");
+        const closeControl = modal.querySelector('button[aria-label="Fermer cette fenêtre"]');
+        if (!closeControl) {
+          throw new Error("The attachment preview has no close control");
+        }
+        if (!downloadControl) {
+          throw new Error("The attachment preview has no download control");
+        }
+        modal.style.visibility = "hidden";
+        downloadControl.click();
+        closeControl.click();
+        closedModals.add(modal);
+      }
+      root.removeAttribute("data-edplus-attachment-batch");
+      root.removeAttribute("data-edplus-attachment-name");
+      const capturedForms = await formCapture.promise;
+      const files = capturedForms.map(function (form) {
+        return { filename: form.filename, fields: form.fields };
+      });
+      await sendAttachmentArchive(files, getAttachmentArchiveMetadata(container));
+      button.textContent = message("attachmentsArchiveStarted");
+    } catch (error) {
+      console.error(message("attachmentsDownloadError"), error);
+      button.textContent = message("attachmentsDownloadError");
+    } finally {
+      root.removeAttribute("data-edplus-attachment-batch");
+      root.removeAttribute("data-edplus-attachment-name");
+      formCapture.dispose();
+      openedModals.forEach(function (modal) {
+        if (modal.isConnected && !closedModals.has(modal)) {
+          const closeControl = modal.querySelector(
+            'button[aria-label="Fermer cette fenêtre"]'
+          );
+          if (closeControl) {
+            closeControl.click();
+          }
+        }
+      });
+      button.disabled = false;
+      window.setTimeout(function () {
+        if (button.isConnected) {
+          button.textContent = message("attachmentsDownloadAll");
+        }
+      }, 5000);
+    }
+  }
+
   function cleanupPage() {
     pageObserver.disconnect();
     clearTimeout(recalculateTimer);
@@ -1103,6 +1325,7 @@
 
     cleanupNotes();
     cleanupMemberPicker();
+    cleanupAttachmentDownloadButtons();
     restoreWorkspaceDisplay();
   }
 
@@ -1138,6 +1361,15 @@
       }
       loadPickerState();
       renderMemberPicker();
+      pageObserver.observe(document.body, { childList: true, subtree: true });
+      return;
+    }
+    if (currentSection === "homework") {
+      if (!homeworkAttachmentsEnabled) {
+        cleanupAttachmentDownloadButtons();
+        return;
+      }
+      updateAttachmentDownloadButtons();
       pageObserver.observe(document.body, { childList: true, subtree: true });
     }
   }
@@ -1182,7 +1414,8 @@
     const activeFeature =
       currentSection === "notes" && notesEnabled ||
       currentSection === "workspaces" && workspaceHidingEnabled ||
-      currentSection === "members" && randomPickerEnabled;
+      currentSection === "members" && randomPickerEnabled ||
+      currentSection === "homework" && homeworkAttachmentsEnabled;
     if (!extensionEnabled || !activeFeature) {
       return;
     }
@@ -1191,7 +1424,8 @@
         ? mutation.target
         : mutation.target.parentElement;
       return !target || !target.closest(
-        ".edplus-note-form, .edplus-add-note, .edplus-remove-note, .edplus-random-picker"
+        ".edplus-note-form, .edplus-add-note, .edplus-remove-note, " +
+        ".edplus-random-picker, .edplus-download-all"
       );
     });
     if (relevant) {
@@ -1201,6 +1435,8 @@
         renderWorkspaceControls();
       } else if (currentSection === "workspaces") {
         renderWorkspaceControls();
+      } else if (currentSection === "homework") {
+        updateAttachmentDownloadButtons();
       } else {
         renderMemberPicker();
       }
@@ -1239,6 +1475,11 @@
     if (Object.prototype.hasOwnProperty.call(changes, "randomPickerEnabled")) {
       storageChangesReceived.add("randomPickerEnabled");
       randomPickerEnabled = changes.randomPickerEnabled.newValue !== false;
+      featureSettingsChanged = true;
+    }
+    if (Object.prototype.hasOwnProperty.call(changes, "homeworkAttachmentsEnabled")) {
+      storageChangesReceived.add("homeworkAttachmentsEnabled");
+      homeworkAttachmentsEnabled = changes.homeworkAttachmentsEnabled.newValue !== false;
       featureSettingsChanged = true;
     }
     if (Object.prototype.hasOwnProperty.call(changes, "normalizeNotes")) {
@@ -1294,7 +1535,8 @@
     ctrlEnterSendEnabled: false,
     notesEnabled: true,
     workspaceHidingEnabled: true,
-    randomPickerEnabled: true
+    randomPickerEnabled: true,
+    homeworkAttachmentsEnabled: true
   }, function (settings) {
     if (chrome.runtime.lastError) {
       console.error(message("settingsReadError"), chrome.runtime.lastError);
@@ -1322,6 +1564,9 @@
     }
     if (!storageChangesReceived.has("randomPickerEnabled")) {
       randomPickerEnabled = settings.randomPickerEnabled !== false;
+    }
+    if (!storageChangesReceived.has("homeworkAttachmentsEnabled")) {
+      homeworkAttachmentsEnabled = settings.homeworkAttachmentsEnabled !== false;
     }
     if (!storageChangesReceived.has("enabled")) {
       setExtensionEnabled(settings.enabled !== false);
