@@ -11,6 +11,18 @@
   "toggleLabel": {
     "message": "Enable the extension"
   },
+  "featureSettingsTitle": {
+    "message": "Features"
+  },
+  "notesFeatureToggle": {
+    "message": "Grades and notes features"
+  },
+  "workspaceHidingToggle": {
+    "message": "Hide workspaces"
+  },
+  "randomPickerToggle": {
+    "message": "Random member picker"
+  },
   "ctrlEnterSendToggle": {
     "message": "Send messages with Ctrl+Enter"
   },
@@ -24,13 +36,31 @@
     "message": "Clear saved data"
   },
   "clearDataHelp": {
-    "message": "Clears saved preferences, hidden workspaces and member draw history."
+    "message": "Clears saved module data and restores hidden workspaces without changing activation switches."
   },
   "resetDialogTitle": {
     "message": "Clear saved data?"
   },
   "resetDialogMessage": {
-    "message": "This resets saved preferences and member draw history, and restores all hidden workspaces."
+    "message": "This clears saved module data and restores hidden workspaces without changing any activation switches."
+  },
+  "moduleResetDialogTitle": {
+    "message": "Clear $1 data?"
+  },
+  "moduleResetDialogMessage": {
+    "message": "Only saved data for $1 will be removed. Its activation switch will remain unchanged."
+  },
+  "clearModuleDataAria": {
+    "message": "Clear data for $1"
+  },
+  "clearNotesModuleLabel": {
+    "message": "notes and grades"
+  },
+  "clearWorkspacesModuleLabel": {
+    "message": "workspace hiding"
+  },
+  "clearPickerModuleLabel": {
+    "message": "random member picker"
   },
   "cancelButton": {
     "message": "Cancel"

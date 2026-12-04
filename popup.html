@@ -14,6 +14,45 @@
         <span class="switch-track" aria-hidden="true"></span>
         <span data-i18n="toggleLabel"></span>
       </label>
+      <section class="feature-settings" aria-labelledby="feature-settings-title">
+        <h2 id="feature-settings-title" data-i18n="featureSettingsTitle"></h2>
+        <div class="feature-setting-row">
+          <label class="extension-toggle" for="notes-enabled">
+            <input id="notes-enabled" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span data-i18n="notesFeatureToggle"></span>
+          </label>
+          <button class="module-clear-button" type="button" data-clear-module="notes" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v7m4-7v7" />
+            </svg>
+          </button>
+        </div>
+        <div class="feature-setting-row">
+          <label class="extension-toggle" for="workspace-hiding-enabled">
+            <input id="workspace-hiding-enabled" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span data-i18n="workspaceHidingToggle"></span>
+          </label>
+          <button class="module-clear-button" type="button" data-clear-module="workspaces" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v7m4-7v7" />
+            </svg>
+          </button>
+        </div>
+        <div class="feature-setting-row">
+          <label class="extension-toggle" for="random-picker-enabled">
+            <input id="random-picker-enabled" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span data-i18n="randomPickerToggle"></span>
+          </label>
+          <button class="module-clear-button" type="button" data-clear-module="picker" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v7m4-7v7" />
+            </svg>
+          </button>
+        </div>
+      </section>
       <label class="extension-toggle" for="ctrl-enter-send-enabled">
         <input id="ctrl-enter-send-enabled" type="checkbox" role="switch">
         <span class="switch-track" aria-hidden="true"></span>

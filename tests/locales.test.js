@@ -55,6 +55,22 @@ test("popup does not display redundant enabled or disabled status text", functio
   assert.equal(french.statusDisabled, undefined);
 });
 
+test("popup exposes independent controls for notes, workspace hiding and random picking", function () {
+  const popup = fs.readFileSync(path.join(root, "popup.html"), "utf8");
+  assert.match(popup, /id="notes-enabled"/);
+  assert.match(popup, /id="workspace-hiding-enabled"/);
+  assert.match(popup, /id="random-picker-enabled"/);
+  assert.match(popup, /data-clear-module="notes"/);
+  assert.match(popup, /data-clear-module="workspaces"/);
+  assert.match(popup, /data-clear-module="picker"/);
+  assert.ok(english.notesFeatureToggle);
+  assert.ok(english.workspaceHidingToggle);
+  assert.ok(english.randomPickerToggle);
+  assert.ok(french.notesFeatureToggle);
+  assert.ok(french.workspaceHidingToggle);
+  assert.ok(french.randomPickerToggle);
+});
+
 test("content script is available to track client-side navigation across EcoleDirecte", function () {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   assert.ok(manifest.content_scripts.some(function (entry) {

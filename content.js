@@ -18,6 +18,9 @@
   let normalizeNotes = false;
   let hiddenWorkspaces = [];
   let ctrlEnterSendEnabled = false;
+  let notesEnabled = true;
+  let workspaceHidingEnabled = true;
+  let randomPickerEnabled = true;
   let extensionEnabled = null;
   let pickerWorkspaceId = null;
   let pickerLoadGeneration = 0;
@@ -256,7 +259,7 @@
   }
 
   function calculate() {
-    if (processing) {
+    if (!extensionEnabled || !notesEnabled || currentSection !== "notes" || processing) {
       return;
     }
     const table = document.querySelector(".tableReleve");
@@ -601,7 +604,7 @@
   }
 
   function renderWorkspaceControls() {
-    if (!extensionEnabled || currentSection !== "workspaces") {
+    if (!extensionEnabled || !workspaceHidingEnabled || currentSection !== "workspaces") {
       return;
     }
     const hiddenIds = new Set(hiddenWorkspaces.map(function (workspace) { return workspace.id; }));
@@ -929,7 +932,7 @@
   }
 
   function renderMemberPicker() {
-    if (!extensionEnabled || currentSection !== "members") {
+    if (!extensionEnabled || !randomPickerEnabled || currentSection !== "members") {
       return;
     }
     const container = document.querySelector("#encart-membres");
@@ -1064,15 +1067,9 @@
     sendButton.click();
   }
 
-  function cleanupPage() {
-    pageObserver.disconnect();
+  function cleanupNotes() {
     clearTimeout(recalculateTimer);
-    cancelPickerAnimation();
-    pickerAnimationError = false;
-    if (pickerWorkspaceId) {
-      requestedAllMembers.delete(pickerWorkspaceId);
-    }
-
+    recalculateTimer = null;
     document.querySelectorAll(
       ".tableReleve td.notes button.note, .tableReleve td.notes [data-edplus-temp-note]"
     ).forEach(function (button) {
@@ -1086,15 +1083,39 @@
     ).forEach(function (element) {
       element.remove();
     });
-    document.querySelectorAll(".edplus-random-picker").forEach(function (element) {
-      element.remove();
-    });
-    restoreWorkspaceDisplay();
     restoreOriginalAverages();
   }
 
+  function cleanupMemberPicker() {
+    cancelPickerAnimation();
+    pickerAnimationError = false;
+    document.querySelectorAll(".edplus-random-picker").forEach(function (element) {
+      element.remove();
+    });
+  }
+
+  function cleanupPage() {
+    pageObserver.disconnect();
+    clearTimeout(recalculateTimer);
+    if (pickerWorkspaceId) {
+      requestedAllMembers.delete(pickerWorkspaceId);
+    }
+
+    cleanupNotes();
+    cleanupMemberPicker();
+    restoreWorkspaceDisplay();
+  }
+
   function refreshPageControls() {
+    pageObserver.disconnect();
+    if (!extensionEnabled) {
+      return;
+    }
     if (currentSection === "notes") {
+      if (!notesEnabled) {
+        cleanupNotes();
+        return;
+      }
       addControls();
       addScaleToggle();
       calculate();
@@ -1102,11 +1123,19 @@
       return;
     }
     if (currentSection === "workspaces") {
+      if (!workspaceHidingEnabled) {
+        restoreWorkspaceDisplay();
+        return;
+      }
       renderWorkspaceControls();
       pageObserver.observe(document.body, { childList: true, subtree: true });
       return;
     }
     if (currentSection === "members") {
+      if (!randomPickerEnabled) {
+        cleanupMemberPicker();
+        return;
+      }
       loadPickerState();
       renderMemberPicker();
       pageObserver.observe(document.body, { childList: true, subtree: true });
@@ -1150,7 +1179,11 @@
       return;
     }
     syncPageSection();
-    if (!extensionEnabled || !["notes", "workspaces", "members"].includes(currentSection)) {
+    const activeFeature =
+      currentSection === "notes" && notesEnabled ||
+      currentSection === "workspaces" && workspaceHidingEnabled ||
+      currentSection === "members" && randomPickerEnabled;
+    if (!extensionEnabled || !activeFeature) {
       return;
     }
     const relevant = mutations.some(function (mutation) {
@@ -1192,11 +1225,27 @@
     if (areaName !== "local") {
       return;
     }
+    let featureSettingsChanged = false;
+    if (Object.prototype.hasOwnProperty.call(changes, "notesEnabled")) {
+      storageChangesReceived.add("notesEnabled");
+      notesEnabled = changes.notesEnabled.newValue !== false;
+      featureSettingsChanged = true;
+    }
+    if (Object.prototype.hasOwnProperty.call(changes, "workspaceHidingEnabled")) {
+      storageChangesReceived.add("workspaceHidingEnabled");
+      workspaceHidingEnabled = changes.workspaceHidingEnabled.newValue !== false;
+      featureSettingsChanged = true;
+    }
+    if (Object.prototype.hasOwnProperty.call(changes, "randomPickerEnabled")) {
+      storageChangesReceived.add("randomPickerEnabled");
+      randomPickerEnabled = changes.randomPickerEnabled.newValue !== false;
+      featureSettingsChanged = true;
+    }
     if (Object.prototype.hasOwnProperty.call(changes, "normalizeNotes")) {
       storageChangesReceived.add("normalizeNotes");
       normalizeNotes = changes.normalizeNotes.newValue === true;
       updateScaleToggle();
-      if (extensionEnabled) {
+      if (extensionEnabled && notesEnabled) {
         calculate();
       }
     }
@@ -1232,13 +1281,20 @@
         renderMemberPicker();
       }
     });
+    if (featureSettingsChanged && extensionEnabled &&
+        !Object.prototype.hasOwnProperty.call(changes, "enabled")) {
+      refreshPageControls();
+    }
   });
 
   chrome.storage.local.get({
     enabled: true,
     normalizeNotes: false,
     hiddenWorkspaces: [],
-    ctrlEnterSendEnabled: false
+    ctrlEnterSendEnabled: false,
+    notesEnabled: true,
+    workspaceHidingEnabled: true,
+    randomPickerEnabled: true
   }, function (settings) {
     if (chrome.runtime.lastError) {
       console.error(message("settingsReadError"), chrome.runtime.lastError);
@@ -1257,6 +1313,15 @@
     }
     if (!storageChangesReceived.has("ctrlEnterSendEnabled")) {
       ctrlEnterSendEnabled = settings.ctrlEnterSendEnabled === true;
+    }
+    if (!storageChangesReceived.has("notesEnabled")) {
+      notesEnabled = settings.notesEnabled !== false;
+    }
+    if (!storageChangesReceived.has("workspaceHidingEnabled")) {
+      workspaceHidingEnabled = settings.workspaceHidingEnabled !== false;
+    }
+    if (!storageChangesReceived.has("randomPickerEnabled")) {
+      randomPickerEnabled = settings.randomPickerEnabled !== false;
     }
     if (!storageChangesReceived.has("enabled")) {
       setExtensionEnabled(settings.enabled !== false);

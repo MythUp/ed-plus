@@ -2,13 +2,46 @@
 
 const toggle = document.getElementById("enabled");
 const ctrlEnterSendToggle = document.getElementById("ctrl-enter-send-enabled");
+const featureToggles = [
+  { element: document.getElementById("notes-enabled"), key: "notesEnabled" },
+  { element: document.getElementById("workspace-hiding-enabled"), key: "workspaceHidingEnabled" },
+  { element: document.getElementById("random-picker-enabled"), key: "randomPickerEnabled" }
+];
+const moduleResetButtons = [
+  {
+    element: document.querySelector('[data-clear-module="notes"]'),
+    id: "notes",
+    labelKey: "clearNotesModuleLabel"
+  },
+  {
+    element: document.querySelector('[data-clear-module="workspaces"]'),
+    id: "workspaces",
+    labelKey: "clearWorkspacesModuleLabel"
+  },
+  {
+    element: document.querySelector('[data-clear-module="picker"]'),
+    id: "picker",
+    labelKey: "clearPickerModuleLabel"
+  }
+];
+const activationStorageKeys = new Set([
+  "enabled",
+  "ctrlEnterSendEnabled",
+  "notesEnabled",
+  "workspaceHidingEnabled",
+  "randomPickerEnabled"
+]);
+const pickerStoragePrefix = "edplusRandomPicker:";
 const status = document.getElementById("status");
 const clearDataButton = document.getElementById("clear-data");
 const resetDialog = document.getElementById("reset-dialog");
+const dialogTitle = document.getElementById("dialog-title");
+const dialogMessage = document.getElementById("dialog-message");
 const dialogStatus = document.getElementById("dialog-status");
 const confirmResetButton = document.getElementById("confirm-reset");
 const cancelResetButton = document.getElementById("cancel-reset");
 let resetInProgress = false;
+let pendingReset = null;
 
 function message(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || key;
@@ -23,6 +56,11 @@ function localizePopup() {
   document.title = message("extensionName");
   document.getElementById("footer-credit").textContent = message("footerCredit");
   document.getElementById("repository-link").textContent = message("footerRepository");
+  moduleResetButtons.forEach(function (item) {
+    const ariaLabel = message("clearModuleDataAria", message(item.labelKey));
+    item.element.title = ariaLabel;
+    item.element.setAttribute("aria-label", ariaLabel);
+  });
 }
 
 function parseAuthors(authorsData) {
@@ -81,22 +119,66 @@ function initializeFooter() {
   }
 }
 
-function showEnabledState() {
+function clearStatus() {
   status.textContent = "";
   status.hidden = true;
 }
 
-chrome.storage.local.get({ enabled: true, ctrlEnterSendEnabled: false }, function (settings) {
+function moduleHasSavedData(module, storedData) {
+  if (module.id === "notes") {
+    return Object.prototype.hasOwnProperty.call(storedData, "normalizeNotes");
+  }
+  if (module.id === "workspaces") {
+    return Array.isArray(storedData.hiddenWorkspaces)
+      ? storedData.hiddenWorkspaces.length > 0
+      : Object.prototype.hasOwnProperty.call(storedData, "hiddenWorkspaces");
+  }
+  return Object.keys(storedData).some(function (key) {
+    return key.startsWith(pickerStoragePrefix);
+  });
+}
+
+function updateModuleResetButtons(storedData) {
+  moduleResetButtons.forEach(function (module) {
+    module.element.disabled = !moduleHasSavedData(module, storedData);
+  });
+}
+
+function refreshModuleResetButtons() {
+  chrome.storage.local.get(null, function (storedData) {
+    if (chrome.runtime.lastError) {
+      moduleResetButtons.forEach(function (module) { module.element.disabled = true; });
+      status.textContent = message("statusDeleteReadError");
+      status.hidden = false;
+      return;
+    }
+    updateModuleResetButtons(storedData);
+  });
+}
+
+chrome.storage.local.get({
+  enabled: true,
+  ctrlEnterSendEnabled: false,
+  notesEnabled: true,
+  workspaceHidingEnabled: true,
+  randomPickerEnabled: true
+}, function (settings) {
   if (chrome.runtime.lastError) {
     toggle.disabled = true;
     ctrlEnterSendToggle.disabled = true;
+    featureToggles.forEach(function (item) { item.element.disabled = true; });
+    moduleResetButtons.forEach(function (item) { item.element.disabled = true; });
     status.textContent = message("statusReadError");
     status.hidden = false;
     return;
   }
   toggle.checked = settings.enabled !== false;
   ctrlEnterSendToggle.checked = settings.ctrlEnterSendEnabled === true;
-  showEnabledState();
+  featureToggles.forEach(function (item) {
+    item.element.checked = settings[item.key] !== false;
+  });
+  clearStatus();
+  refreshModuleResetButtons();
 });
 
 toggle.addEventListener("change", function () {
@@ -109,7 +191,7 @@ toggle.addEventListener("change", function () {
       toggle.disabled = false;
       return;
     }
-    showEnabledState();
+    clearStatus();
     toggle.disabled = false;
   });
 });
@@ -128,22 +210,54 @@ ctrlEnterSendToggle.addEventListener("change", function () {
   });
 });
 
+featureToggles.forEach(function (item) {
+  item.element.addEventListener("change", function () {
+    const previous = !item.element.checked;
+    item.element.disabled = true;
+    chrome.storage.local.set({ [item.key]: item.element.checked }, function () {
+      if (chrome.runtime.lastError) {
+        item.element.checked = previous;
+        status.textContent = message("statusSaveError");
+        status.hidden = false;
+      } else {
+        clearStatus();
+      }
+      item.element.disabled = false;
+    });
+  });
+});
+
 chrome.storage.onChanged.addListener(function (changes, areaName) {
   if (areaName !== "local") {
     return;
   }
+  refreshModuleResetButtons();
   if (Object.prototype.hasOwnProperty.call(changes, "enabled")) {
     toggle.checked = changes.enabled.newValue !== false;
-    showEnabledState();
+    clearStatus();
   }
   if (Object.prototype.hasOwnProperty.call(changes, "ctrlEnterSendEnabled")) {
     ctrlEnterSendToggle.checked = changes.ctrlEnterSendEnabled.newValue === true;
   }
+  featureToggles.forEach(function (item) {
+    if (Object.prototype.hasOwnProperty.call(changes, item.key)) {
+      item.element.checked = changes[item.key].newValue !== false;
+    }
+  });
 });
 
-function openResetDialog() {
+function openResetDialog(module) {
+  pendingReset = module || null;
   dialogStatus.hidden = true;
   dialogStatus.textContent = "";
+  if (pendingReset) {
+    const label = message(pendingReset.labelKey);
+    dialogTitle.textContent = message("moduleResetDialogTitle", label);
+    dialogMessage.textContent = message("moduleResetDialogMessage", label);
+  } else {
+    dialogTitle.textContent = message("resetDialogTitle");
+    dialogMessage.textContent = message("resetDialogMessage");
+  }
   resetDialog.hidden = false;
   confirmResetButton.focus();
 }
@@ -153,10 +267,12 @@ function closeResetDialog() {
     return;
   }
   resetDialog.hidden = true;
+  pendingReset = null;
   clearDataButton.focus();
 }
 
 function clearStoredData() {
+  const resetScope = pendingReset;
   resetInProgress = true;
   confirmResetButton.disabled = true;
   cancelResetButton.disabled = true;
@@ -171,7 +287,16 @@ function clearStoredData() {
     }
 
     const keysToRemove = Object.keys(storedData).filter(function (key) {
-      return key !== "enabled";
+      if (!resetScope) {
+        return !activationStorageKeys.has(key);
+      }
+      if (resetScope.id === "notes") {
+        return key === "normalizeNotes";
+      }
+      if (resetScope.id === "workspaces") {
+        return key === "hiddenWorkspaces";
+      }
+      return key.startsWith(pickerStoragePrefix);
     });
     const finish = function () {
       if (chrome.runtime.lastError) {
@@ -186,8 +311,10 @@ function clearStoredData() {
       confirmResetButton.disabled = false;
       cancelResetButton.disabled = false;
       resetDialog.hidden = true;
+      pendingReset = null;
       status.textContent = message("statusDeleteSuccess");
       status.hidden = false;
+      refreshModuleResetButtons();
       clearDataButton.focus();
     };
 
@@ -202,7 +329,12 @@ function clearStoredData() {
 localizePopup();
 initializeFooter();
 
-clearDataButton.addEventListener("click", openResetDialog);
+clearDataButton.addEventListener("click", function () { openResetDialog(null); });
+moduleResetButtons.forEach(function (module) {
+  module.element.addEventListener("click", function () {
+    openResetDialog(module);
+  });
+});
 cancelResetButton.addEventListener("click", closeResetDialog);
 confirmResetButton.addEventListener("click", clearStoredData);
 resetDialog.addEventListener("click", function (event) {

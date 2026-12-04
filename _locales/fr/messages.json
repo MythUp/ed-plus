@@ -11,6 +11,18 @@
   "toggleLabel": {
     "message": "Activer l'extension"
   },
+  "featureSettingsTitle": {
+    "message": "Fonctionnalités"
+  },
+  "notesFeatureToggle": {
+    "message": "Notes et moyennes"
+  },
+  "workspaceHidingToggle": {
+    "message": "Masquer les espaces de travail"
+  },
+  "randomPickerToggle": {
+    "message": "Tirage aléatoire des membres"
+  },
   "ctrlEnterSendToggle": {
     "message": "Envoyer un message avec Ctrl+Entrée"
   },
@@ -24,13 +36,31 @@
     "message": "Effacer les données mémorisées"
   },
   "clearDataHelp": {
-    "message": "Efface les préférences, les espaces masqués et l'historique des tirages."
+    "message": "Efface les données des modules et restaure les espaces masqués sans modifier les interrupteurs d'activation."
   },
   "resetDialogTitle": {
     "message": "Effacer les données mémorisées ?"
   },
   "resetDialogMessage": {
-    "message": "Les préférences et l'historique des tirages seront réinitialisés, et tous les espaces masqués seront restaurés."
+    "message": "Les données enregistrées des modules seront effacées et les espaces masqués restaurés, sans modifier les interrupteurs d'activation."
+  },
+  "moduleResetDialogTitle": {
+    "message": "Effacer les données du module « $1 » ?"
+  },
+  "moduleResetDialogMessage": {
+    "message": "Seules les données enregistrées pour « $1 » seront supprimées. Son interrupteur d'activation ne changera pas."
+  },
+  "clearModuleDataAria": {
+    "message": "Effacer les données de $1"
+  },
+  "clearNotesModuleLabel": {
+    "message": "notes et moyennes"
+  },
+  "clearWorkspacesModuleLabel": {
+    "message": "masquage des espaces"
+  },
+  "clearPickerModuleLabel": {
+    "message": "tirage aléatoire"
   },
   "cancelButton": {
     "message": "Annuler"

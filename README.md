@@ -9,13 +9,13 @@ ED+ is an independent project and is not affiliated with Aplim (the company) or 
 1. In Chrome, open `chrome://extensions` and enable Developer mode.
 2. Select **Load unpacked** and choose this extension's directory.
 3. Open an EcoleDirecte Grades or Workspaces page.
-4. The extension detects Grades and Workspaces dynamically while navigating the single-page app; no page reload is required. Use the popup switch to enable or disable its features. The setting is stored locally. Disabling restores the original display and removes temporary grades.
+4. The extension detects Grades, Workspaces and Members dynamically while navigating the single-page app; no page reload is required. Use the main popup switch to enable or disable the extension, or the individual feature switches to control grade tools, workspace hiding and the random picker. These settings are stored locally.
 5. On a Grades page, use **x/20** beside the tabs to toggle normalized grade display. Its state is remembered. The original EcoleDirecte display is used by default; averages are always calculated on a scale of 20.
 6. On the Workspaces page, use **×** to hide a workspace. The **Hidden workspaces** menu under **Other workspaces** contains restore buttons. The list is stored locally.
 7. Click **+** beside a subject's grades to add a temporary grade. Enter the grade, maximum and coefficient. It remains until the page is reloaded or the extension is disabled.
 8. Enable **Send messages with Ctrl+Enter** in the popup to submit a message from its compose form with Ctrl+Enter. This preference is off by default and requires the extension to be enabled.
 9. On a workspace's **Members** page, use the random picker to select member categories, choose whether drawn members return to the pool, and toggle the card-highlight animation. When enabled, it scrolls through a random-length sequence of eligible members before stopping at the selected person. Settings and draw history are stored locally for each workspace. The picker selects from the full member list.
-10. **Clear saved data** in the popup resets saved preferences and restores hidden workspaces.
+10. Use the trash icon beside a feature switch to clear only that module's saved data without changing its activation switch. **Clear saved data** resets all module data and restores hidden workspaces while preserving activation switches.
 
 The extension ignores non-significant grades displayed in parentheses and uses grade and subject coefficients.
 
