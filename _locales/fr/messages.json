@@ -11,6 +11,9 @@
   "toggleLabel": {
     "message": "Activer l'extension"
   },
+  "ctrlEnterSendToggle": {
+    "message": "Envoyer un message avec Ctrl+Entrée"
+  },
   "loadingSettings": {
     "message": "Chargement des réglages..."
   },
@@ -30,13 +33,13 @@
     "message": "Effacer les données mémorisées"
   },
   "clearDataHelp": {
-    "message": "Efface le réglage x/20 et restaure les espaces masqués."
+    "message": "Efface les préférences mémorisées et restaure les espaces masqués."
   },
   "resetDialogTitle": {
     "message": "Effacer les données mémorisées ?"
   },
   "resetDialogMessage": {
-    "message": "Le réglage x/20 sera réinitialisé et tous les espaces masqués seront restaurés."
+    "message": "Les préférences mémorisées seront réinitialisées et tous les espaces masqués seront restaurés."
   },
   "cancelButton": {
     "message": "Annuler"

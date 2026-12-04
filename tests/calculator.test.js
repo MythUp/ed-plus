@@ -47,5 +47,6 @@ test("detects Notes and Workspaces sections from the current SPA route", functio
   assert.equal(calculator.getPageSection("/E/1410/Notes"), "notes");
   assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/"), "workspaces");
   assert.equal(calculator.getPageSection("/E/1410/EspacesTravail/941"), "other");
+  assert.equal(calculator.getPageSection("/E/1410/Messagerie/Compose"), "compose");
   assert.equal(calculator.getPageSection("/E/1410/Messagerie"), "other");
 });

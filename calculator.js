@@ -85,6 +85,9 @@
     if (/\/E\/[^/]+\/EspacesTravail$/i.test(path)) {
       return "workspaces";
     }
+    if (/\/E\/[^/]+\/Messagerie\/Compose$/i.test(path)) {
+      return "compose";
+    }
     return "other";
   }
 

@@ -1,6 +1,7 @@
 "use strict";
 
 const toggle = document.getElementById("enabled");
+const ctrlEnterSendToggle = document.getElementById("ctrl-enter-send-enabled");
 const status = document.getElementById("status");
 const clearDataButton = document.getElementById("clear-data");
 const resetDialog = document.getElementById("reset-dialog");
@@ -84,13 +85,15 @@ function showEnabledState(enabled) {
   status.textContent = message(enabled ? "statusEnabled" : "statusDisabled");
 }
 
-chrome.storage.local.get({ enabled: true }, function (settings) {
+chrome.storage.local.get({ enabled: true, ctrlEnterSendEnabled: false }, function (settings) {
   if (chrome.runtime.lastError) {
     toggle.disabled = true;
+    ctrlEnterSendToggle.disabled = true;
     status.textContent = message("statusReadError");
     return;
   }
   toggle.checked = settings.enabled !== false;
+  ctrlEnterSendToggle.checked = settings.ctrlEnterSendEnabled === true;
   showEnabledState(toggle.checked);
 });
 
@@ -108,10 +111,29 @@ toggle.addEventListener("change", function () {
   });
 });
 
+ctrlEnterSendToggle.addEventListener("change", function () {
+  ctrlEnterSendToggle.disabled = true;
+  chrome.storage.local.set({ ctrlEnterSendEnabled: ctrlEnterSendToggle.checked }, function () {
+    if (chrome.runtime.lastError) {
+      ctrlEnterSendToggle.checked = !ctrlEnterSendToggle.checked;
+      status.textContent = message("statusSaveError");
+      ctrlEnterSendToggle.disabled = false;
+      return;
+    }
+    ctrlEnterSendToggle.disabled = false;
+  });
+});
+
 chrome.storage.onChanged.addListener(function (changes, areaName) {
-  if (areaName === "local" && Object.prototype.hasOwnProperty.call(changes, "enabled")) {
+  if (areaName !== "local") {
+    return;
+  }
+  if (Object.prototype.hasOwnProperty.call(changes, "enabled")) {
     toggle.checked = changes.enabled.newValue !== false;
     showEnabledState(toggle.checked);
+  }
+  if (Object.prototype.hasOwnProperty.call(changes, "ctrlEnterSendEnabled")) {
+    ctrlEnterSendToggle.checked = changes.ctrlEnterSendEnabled.newValue === true;
   }
 });
 

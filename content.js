@@ -8,6 +8,7 @@
   let currentSection = getCurrentSection();
   let normalizeNotes = false;
   let hiddenWorkspaces = [];
+  let ctrlEnterSendEnabled = false;
   let extensionEnabled = null;
   const storageChangesReceived = new Set();
   let recalculateTimer = null;
@@ -536,6 +537,29 @@
     });
   }
 
+  function handleComposeShortcut(event) {
+    if (!extensionEnabled || !ctrlEnterSendEnabled ||
+        !event.ctrlKey || event.key !== "Enter" ||
+        getCurrentSection() !== "compose") {
+      return;
+    }
+
+    const compose = document.querySelector("ed-messagerie-compose");
+    if (!compose || !compose.contains(event.target)) {
+      return;
+    }
+    const sendButton = compose.querySelector(
+      ".card-body form button[type='submit'].btn.btn-primary"
+    );
+    if (!sendButton || sendButton.disabled) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    sendButton.click();
+  }
+
   function cleanupPage() {
     pageObserver.disconnect();
     clearTimeout(recalculateTimer);
@@ -606,7 +630,7 @@
       return;
     }
     syncPageSection();
-    if (!extensionEnabled || currentSection === "other") {
+    if (!extensionEnabled || !["notes", "workspaces"].includes(currentSection)) {
       return;
     }
     const relevant = mutations.some(function (mutation) {
@@ -636,6 +660,7 @@
   document.addEventListener("click", function () {
     setTimeout(syncPageSection, 0);
   }, true);
+  document.addEventListener("keydown", handleComposeShortcut, true);
 
   chrome.storage.onChanged.addListener(function (changes, areaName) {
     if (areaName !== "local") {
@@ -660,13 +685,22 @@
         renderWorkspaceControls();
       }
     }
+    if (Object.prototype.hasOwnProperty.call(changes, "ctrlEnterSendEnabled")) {
+      storageChangesReceived.add("ctrlEnterSendEnabled");
+      ctrlEnterSendEnabled = changes.ctrlEnterSendEnabled.newValue === true;
+    }
     if (Object.prototype.hasOwnProperty.call(changes, "enabled")) {
       storageChangesReceived.add("enabled");
       setExtensionEnabled(changes.enabled.newValue !== false);
     }
   });
 
-  chrome.storage.local.get({ enabled: true, normalizeNotes: false, hiddenWorkspaces: [] }, function (settings) {
+  chrome.storage.local.get({
+    enabled: true,
+    normalizeNotes: false,
+    hiddenWorkspaces: [],
+    ctrlEnterSendEnabled: false
+  }, function (settings) {
     if (chrome.runtime.lastError) {
       console.error(message("settingsReadError"), chrome.runtime.lastError);
       setExtensionEnabled(true);
@@ -681,6 +715,9 @@
           return workspace && typeof workspace.id === "string" && typeof workspace.title === "string";
         })
         : [];
+    }
+    if (!storageChangesReceived.has("ctrlEnterSendEnabled")) {
+      ctrlEnterSendEnabled = settings.ctrlEnterSendEnabled === true;
     }
     if (!storageChangesReceived.has("enabled")) {
       setExtensionEnabled(settings.enabled !== false);

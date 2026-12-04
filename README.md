@@ -13,7 +13,8 @@ ED+ is an independent project and is not affiliated with Aplim (the company) or 
 5. On a Grades page, use **x/20** beside the tabs to toggle normalized grade display. Its state is remembered. The original EcoleDirecte display is used by default; averages are always calculated on a scale of 20.
 6. On the Workspaces page, use **×** to hide a workspace. The **Hidden workspaces** menu under **Other workspaces** contains restore buttons. The list is stored locally.
 7. Click **+** beside a subject's grades to add a temporary grade. Enter the grade, maximum and coefficient. It remains until the page is reloaded or the extension is disabled.
-8. **Clear saved data** in the popup resets the x/20 preference and restores hidden workspaces.
+8. Enable **Send messages with Ctrl+Enter** in the popup to submit a message from its compose form with Ctrl+Enter. This preference is off by default and requires the extension to be enabled.
+9. **Clear saved data** in the popup resets saved preferences and restores hidden workspaces.
 
 The extension ignores non-significant grades displayed in parentheses and uses grade and subject coefficients.
 

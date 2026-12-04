@@ -11,6 +11,9 @@
   "toggleLabel": {
     "message": "Enable the extension"
   },
+  "ctrlEnterSendToggle": {
+    "message": "Send messages with Ctrl+Enter"
+  },
   "loadingSettings": {
     "message": "Loading settings..."
   },
@@ -30,13 +33,13 @@
     "message": "Clear saved data"
   },
   "clearDataHelp": {
-    "message": "Clears the x/20 preference and restores hidden workspaces."
+    "message": "Clears saved preferences and restores hidden workspaces."
   },
   "resetDialogTitle": {
     "message": "Clear saved data?"
   },
   "resetDialogMessage": {
-    "message": "This resets the x/20 preference and restores all hidden workspaces."
+    "message": "This resets saved preferences and restores all hidden workspaces."
   },
   "cancelButton": {
     "message": "Cancel"
