@@ -39,19 +39,19 @@
     "message": "Effacer les données mémorisées"
   },
   "clearDataHelp": {
-    "message": "Efface les données des modules et restaure les espaces masqués sans modifier les interrupteurs d'activation."
+    "message": "Efface les données des modules et restaure les espaces masqués."
   },
   "resetDialogTitle": {
     "message": "Effacer les données mémorisées ?"
   },
   "resetDialogMessage": {
-    "message": "Les données enregistrées des modules seront effacées et les espaces masqués restaurés, sans modifier les interrupteurs d'activation."
+    "message": "Les données enregistrées des modules seront effacées et les espaces masqués restaurés,."
   },
   "moduleResetDialogTitle": {
     "message": "Effacer les données du module « $1 » ?"
   },
   "moduleResetDialogMessage": {
-    "message": "Seules les données enregistrées pour « $1 » seront supprimées. Son interrupteur d'activation ne changera pas."
+    "message": "Seules les données enregistrées pour « $1 » seront supprimées."
   },
   "clearModuleDataAria": {
     "message": "Effacer les données de $1"

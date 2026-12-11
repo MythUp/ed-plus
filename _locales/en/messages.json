@@ -39,19 +39,19 @@
     "message": "Clear saved data"
   },
   "clearDataHelp": {
-    "message": "Clears saved module data and restores hidden workspaces without changing activation switches."
+    "message": "Clears saved module data and restores hidden workspaces."
   },
   "resetDialogTitle": {
     "message": "Clear saved data?"
   },
   "resetDialogMessage": {
-    "message": "This clears saved module data and restores hidden workspaces without changing any activation switches."
+    "message": "This clears saved module data and restores hidden workspaces."
   },
   "moduleResetDialogTitle": {
     "message": "Clear $1 data?"
   },
   "moduleResetDialogMessage": {
-    "message": "Only saved data for $1 will be removed. Its activation switch will remain unchanged."
+    "message": "Only saved data for $1 will be removed."
   },
   "clearModuleDataAria": {
     "message": "Clear data for $1"

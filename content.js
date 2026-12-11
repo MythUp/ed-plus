@@ -156,6 +156,10 @@
     if (!parsed) {
       return null;
     }
+    const screenReaderLabel = button.querySelector(".screen-reader");
+    const screenReaderGrade = screenReaderLabel
+      ? calculator.parseGradeLabel(screenReaderLabel.textContent)
+      : null;
     const quotient = valueElement.querySelector(".quotien");
     const coefficientElement = valueElement.querySelector(".coef");
     data = {
@@ -168,7 +172,8 @@
       originalQuotientText: quotient && directTextNode(quotient)
         ? directTextNode(quotient).data
         : "",
-      nonSignificant: parsed.nonSignificant,
+      nonSignificant: parsed.nonSignificant ||
+        Boolean(screenReaderGrade && screenReaderGrade.nonSignificant),
       coefficient: coefficientElement ? parseAnnotatedNumber(coefficientElement) : 1
     };
     noteData.set(button, data);

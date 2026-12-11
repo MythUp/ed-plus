@@ -4,13 +4,31 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const calculator = require("../calculator.js");
 
-test("parses decimal commas and excludes notes in parentheses", function () {
+test("parses decimal commas and identifies non-significant grades", function () {
   assert.deepEqual(calculator.parseGradeLabel(" 6,25 "), {
     value: 6.25,
     nonSignificant: false
   });
-  assert.equal(calculator.parseGradeLabel("(12)"), null);
+  assert.deepEqual(calculator.parseGradeLabel("(12)"), {
+    value: 12,
+    nonSignificant: true
+  });
+  assert.deepEqual(calculator.parseGradeLabel("16,25. Non significative"), {
+    value: 16.25,
+    nonSignificant: true
+  });
   assert.equal(calculator.parseGradeLabel("Abs"), null);
+});
+
+test("excludes a non-significant grade from the weighted average", function () {
+  const nonSignificantGrade = calculator.parseGradeLabel("16,25. Non significative");
+  const average = calculator.calculateSubjectAverage([
+    { value: 20 },
+    { value: 20 },
+    { value: 17, coefficient: 0.5 },
+    { ...nonSignificantGrade, coefficient: 1 }
+  ], 20);
+  assert.equal(average, 19.4);
 });
 
 test("calculates a weighted average on the selected scale", function () {

@@ -22,10 +22,13 @@
     const gradeText = match[1].trim();
     const nonSignificant = /^\(.*\)$/.test(gradeText);
     const value = parseNumber(gradeText.replace(/[()]/g, ""));
-    if (value === null || nonSignificant) {
+    if (value === null) {
       return null;
     }
-    return { value: value, nonSignificant: false };
+    return {
+      value: value,
+      nonSignificant: nonSignificant || /\bnon significative\b/i.test(trimmed)
+    };
   }
 
   function calculateSubjectAverage(grades, scale) {
