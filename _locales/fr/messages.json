@@ -45,7 +45,7 @@
     "message": "Effacer les données mémorisées ?"
   },
   "resetDialogMessage": {
-    "message": "Les données enregistrées des modules seront effacées et les espaces masqués restaurés,."
+    "message": "Les données enregistrées des modules seront effacées et les espaces masqués restaurés."
   },
   "moduleResetDialogTitle": {
     "message": "Effacer les données du module « $1 » ?"

@@ -443,20 +443,51 @@
   }
 
   function addScaleToggle() {
-    const tabs = document.querySelector("ul.nav.nav-pills");
-    if (!document.querySelector(".tableReleve") || !tabs || tabs.querySelector(".edplus-scale-toggle")) {
+    if (!document.querySelector(".tableReleve")) {
+      return;
+    }
+
+    const tabs = document.querySelector("div.ed-tabs.ed-tabs-pills[role='tablist']");
+    if (tabs) {
+      if (tabs.querySelector(":scope > .edplus-scale-toggle")) {
+        return;
+      }
+      const toggle = createScaleToggle("edplus-scale-toggle ed-tab btn");
+      toggle.classList.add(normalizeNotes ? "btn-primary" : "btn-text-primary");
+      tabs.appendChild(toggle);
+      return;
+    }
+
+    const legacyTabs = document.querySelector("ul.nav.nav-pills");
+    if (!legacyTabs || legacyTabs.querySelector(".edplus-scale-toggle")) {
       return;
     }
     const item = document.createElement("li");
     item.className = "nav-item edplus-scale-toggle";
     const toggle = document.createElement("button");
-    toggle.type = "button";
     toggle.className = "nav-link";
+    configureScaleToggle(toggle);
+    item.appendChild(toggle);
+    legacyTabs.appendChild(item);
+  }
+
+  function createScaleToggle(className) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = className;
+    configureScaleToggle(toggle);
+    return toggle;
+  }
+
+  function configureScaleToggle(toggle) {
+    toggle.type = "button";
     toggle.textContent = "x/20";
     toggle.setAttribute("aria-label", message("x20AriaLabel"));
     toggle.setAttribute("aria-pressed", String(normalizeNotes));
     toggle.title = message("x20Title");
-    toggle.classList.toggle("active", normalizeNotes);
+    if (!toggle.classList.contains("ed-tab")) {
+      toggle.classList.toggle("active", normalizeNotes);
+    }
     toggle.addEventListener("click", function () {
       const previous = normalizeNotes;
       normalizeNotes = !normalizeNotes;
@@ -471,44 +502,73 @@
         }
       });
     });
-    item.appendChild(toggle);
-    tabs.appendChild(item);
   }
 
   function updateScaleToggle() {
-    const toggle = document.querySelector(".edplus-scale-toggle button");
+    const toggle = document.querySelector(".edplus-scale-toggle.ed-tab, .edplus-scale-toggle button");
     if (!toggle) {
       return;
     }
-    toggle.classList.toggle("active", normalizeNotes);
+    if (toggle.classList.contains("ed-tab")) {
+      toggle.classList.toggle("btn-primary", normalizeNotes);
+      toggle.classList.toggle("btn-text-primary", !normalizeNotes);
+    } else {
+      toggle.classList.toggle("active", normalizeNotes);
+    }
     toggle.setAttribute("aria-pressed", String(normalizeNotes));
   }
 
   function getWorkspaceCards() {
+    const workspaceLists = document.querySelectorAll(
+      "#content-espacesTravail section[aria-labelledby='titre-mes-espaces'] > ul, " +
+      "#content-espacesTravail section[aria-labelledby='titre-autres-espaces'] > ul"
+    );
+    if (workspaceLists.length > 0) {
+      return Array.from(workspaceLists).flatMap(function (list) {
+        return Array.from(list.children).flatMap(function (item) {
+          const link = item.querySelector("a[href*='/EspacesTravail/']");
+          const visualCard = item.querySelector(".ed-vignette");
+          if (!link || !visualCard) {
+            return [];
+          }
+          const description = Array.from(visualCard.querySelectorAll("span")).find(function (span) {
+            return !span.closest("a");
+          });
+          return {
+            card: item,
+            visualCard: visualCard,
+            modern: true,
+            id: link.pathname,
+            title: link.textContent.trim(),
+            description: description ? description.textContent.trim() : ""
+          };
+        });
+      });
+    }
+
     return Array.from(document.querySelectorAll("div.col-lg-6.col-md-6")).flatMap(function (column) {
       const heading = column.querySelector(".card-header h3");
       if (!heading || !["Mes espaces de travail", "Autres espaces"].includes(heading.textContent.trim())) {
         return [];
       }
       const body = column.querySelector(".card-body");
-      if (!body) {
-        return [];
-      }
-      return Array.from(body.children).filter(function (card) {
-        return card.querySelector("a.espaceTravail-resume[href]");
-      }).map(function (card) {
+      return body ? Array.from(body.children).flatMap(function (card) {
         const link = card.querySelector("a.espaceTravail-resume[href]");
+        if (!link) {
+          return [];
+        }
         const title = link.querySelector(".text-bold") || link;
         const description = Array.from(card.querySelectorAll("span")).find(function (span) {
           return !span.closest("a.espaceTravail-resume");
         });
-        return {
+        return [{
           card: card,
+          visualCard: card,
           id: link.pathname,
           title: title.textContent.trim(),
           description: description ? description.textContent.trim() : ""
-        };
-      });
+        }];
+      }) : [];
     });
   }
 
@@ -530,6 +590,9 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "edplus-hide-workspace";
+    if (workspace.modern) {
+      button.classList.add("edplus-hide-workspace-modern");
+    }
     button.textContent = "×";
     button.title = message("hideWorkspace");
     button.setAttribute("aria-label", message("hideWorkspaceAria", workspace.title));
@@ -543,11 +606,17 @@
         description: workspace.description
       }));
     });
-    workspace.card.classList.add("edplus-workspace-card");
-    workspace.card.appendChild(button);
+    workspace.visualCard.classList.add("edplus-workspace-card");
+    workspace.visualCard.appendChild(button);
   }
 
   function findOtherWorkspacesBody() {
+    const workspaceSection = document.querySelector(
+      "#content-espacesTravail section[aria-labelledby='titre-autres-espaces']"
+    );
+    if (workspaceSection) {
+      return workspaceSection;
+    }
     const column = Array.from(document.querySelectorAll("div.col-lg-6.col-md-6")).find(function (item) {
       return item.querySelector(".card-header h3")?.textContent.trim() === "Autres espaces";
     });
@@ -560,9 +629,9 @@
       menu = document.createElement("details");
       menu.className = "edplus-hidden-workspaces";
       const summary = document.createElement("summary");
-      summary.className = "edplus-hidden-summary";
+      summary.className = "edplus-hidden-summary mb-0";
       const list = document.createElement("ul");
-      list.className = "edplus-hidden-list";
+      list.className = "edplus-hidden-list list-unstyled row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-3 mb-0";
       menu.append(summary, list);
       body.appendChild(menu);
     }
@@ -581,21 +650,36 @@
     list.replaceChildren();
     if (hiddenWorkspaces.length === 0) {
       const empty = document.createElement("li");
-      empty.className = "edplus-hidden-empty";
-      empty.textContent = message("noHiddenWorkspaces");
+      empty.className = "col";
+      const card = document.createElement("div");
+      card.className = "ed-vignette bg-white h-100 py-2 px-3 d-flex align-items-center";
+      const text = document.createElement("span");
+      text.className = "text-secondary";
+      text.textContent = message("noHiddenWorkspaces");
+      card.appendChild(text);
+      empty.appendChild(card);
       list.appendChild(empty);
       return;
     }
 
     hiddenWorkspaces.forEach(function (workspace) {
       const item = document.createElement("li");
+      item.className = "col";
+      const card = document.createElement("div");
+      card.className = "ed-vignette ed-vignette-cliquable h-100 py-2 px-3 d-flex justify-content-between align-items-center gap-3 position-relative";
+      const content = document.createElement("div");
+      content.className = "d-flex flex-column gap-1";
       const title = document.createElement("a");
-      title.className = "edplus-hidden-workspace-link";
+      title.className = "fw-bold stretched-link ed-link link-offset-2 link-primary";
       title.href = workspace.id;
       title.textContent = workspace.title;
+      const description = document.createElement("span");
+      description.textContent = workspace.description;
+      content.append(title, description);
       const restore = document.createElement("button");
       restore.type = "button";
       restore.className = "edplus-restore-workspace";
+      restore.classList.add("btn", "btn-icon-only-primary", "btn-icon", "flex-shrink-0");
       restore.textContent = "✓";
       restore.title = message("restoreWorkspace");
       restore.setAttribute("aria-label", message("restoreWorkspaceAria", workspace.title));
@@ -604,7 +688,8 @@
           return candidate.id !== workspace.id;
         }));
       });
-      item.append(title, restore);
+      card.append(content, restore);
+      item.appendChild(card);
       list.appendChild(item);
     });
   }
@@ -620,9 +705,9 @@
         workspace.card.hidden = hidden;
       }
       if (hidden) {
-        workspace.card.querySelector(".edplus-hide-workspace")?.remove();
-        workspace.card.classList.add("edplus-workspace-card");
-      } else if (!workspace.card.querySelector(".edplus-hide-workspace")) {
+        workspace.visualCard.querySelector(".edplus-hide-workspace")?.remove();
+        workspace.visualCard.classList.add("edplus-workspace-card");
+      } else if (!workspace.visualCard.querySelector(".edplus-hide-workspace")) {
         createHideButton(workspace);
       }
     });
@@ -1042,8 +1127,8 @@
   function restoreWorkspaceDisplay() {
     getWorkspaceCards().forEach(function (workspace) {
       workspace.card.hidden = false;
-      workspace.card.classList.remove("edplus-workspace-card");
-      workspace.card.querySelector(".edplus-hide-workspace")?.remove();
+      workspace.visualCard.classList.remove("edplus-workspace-card");
+      workspace.visualCard.querySelector(".edplus-hide-workspace")?.remove();
     });
     document.querySelectorAll(".edplus-hidden-workspaces").forEach(function (menu) {
       menu.remove();
