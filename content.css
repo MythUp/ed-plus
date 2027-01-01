@@ -237,3 +237,1031 @@
     transition: none;
   }
 }
+
+html.edplus-dark-theme {
+  color-scheme: dark;
+  --bs-body-color: #edf0f7;
+  --bs-body-color-rgb: 237, 240, 247;
+  --bs-body-bg: #111722;
+  --bs-body-bg-rgb: 17, 23, 34;
+  --bs-emphasis-color: #f7f8fc;
+  --bs-emphasis-color-rgb: 247, 248, 252;
+  --bs-secondary-color: #aeb8ca;
+  --bs-secondary-color-rgb: 174, 184, 202;
+  --bs-secondary-bg: #252e3e;
+  --bs-tertiary-color: #8f9bb0;
+  --bs-tertiary-bg: #1b2330;
+  --bs-border-color: #3a4558;
+  --bs-border-color-translucent: rgba(174, 184, 202, 0.2);
+  --bs-primary: #b9a3ff;
+  --bs-primary-rgb: 185, 163, 255;
+  --bs-primary-text-emphasis: #d4c8ff;
+  --bs-primary-bg-subtle: #30264c;
+  --bs-primary-border-subtle: #55457f;
+  --bs-secondary-text-emphasis: #c0c9da;
+  --bs-secondary-bg-subtle: #252e3e;
+  --bs-secondary-border-subtle: #465269;
+  --bs-success-text-emphasis: #77dfb9;
+  --bs-success-bg-subtle: #17372f;
+  --bs-success-border-subtle: #2c6653;
+  --bs-info-text-emphasis: #83cfff;
+  --bs-info-bg-subtle: #18364b;
+  --bs-info-border-subtle: #315d7a;
+  --bs-warning-text-emphasis: #ffcf78;
+  --bs-warning-bg-subtle: #49381e;
+  --bs-warning-border-subtle: #776039;
+  --bs-danger-text-emphasis: #ff929b;
+  --bs-danger-bg-subtle: #48272e;
+  --bs-danger-border-subtle: #79414b;
+  --bs-light: #252e3e;
+  --bs-light-rgb: 37, 46, 62;
+  --bs-dark: #edf0f7;
+  --bs-dark-rgb: 237, 240, 247;
+  --bs-light-text-emphasis: #c0c9da;
+  --bs-dark-text-emphasis: #c0c9da;
+  --bs-light-bg-subtle: #1b2330;
+  --bs-dark-bg-subtle: #465269;
+  --bs-light-border-subtle: #3a4558;
+  --bs-dark-border-subtle: #69768c;
+  --bs-link-color: #c4b5fd;
+  --bs-link-color-rgb: 196, 181, 253;
+  --bs-link-hover-color: #ded6ff;
+  --bs-link-hover-color-rgb: 222, 214, 255;
+}
+
+html.edplus-dark-theme body {
+  background-color: #111722 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme body,
+html.edplus-dark-theme app-root {
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme h1,
+html.edplus-dark-theme h2,
+html.edplus-dark-theme h3,
+html.edplus-dark-theme h4,
+html.edplus-dark-theme h5,
+html.edplus-dark-theme h6,
+html.edplus-dark-theme label,
+html.edplus-dark-theme legend,
+html.edplus-dark-theme .text-dark,
+html.edplus-dark-theme .text-body,
+html.edplus-dark-theme .text-black {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .text-muted,
+html.edplus-dark-theme .text-secondary {
+  color: #aeb8ca !important;
+}
+
+html.edplus-dark-theme a:not(.btn):not(.nav-link) {
+  color: #c4b5fd;
+}
+
+html.edplus-dark-theme a:not(.btn):not(.nav-link):hover {
+  color: #ded6ff;
+}
+
+html.edplus-dark-theme .d-flex.align-items-center.justify-content-between.d-print-none,
+html.edplus-dark-theme nav,
+html.edplus-dark-theme .container-bg,
+html.edplus-dark-theme .card,
+html.edplus-dark-theme .card-header,
+html.edplus-dark-theme .card-body,
+html.edplus-dark-theme .modal-content,
+html.edplus-dark-theme .dropdown-menu,
+html.edplus-dark-theme .popover,
+html.edplus-dark-theme .list-group,
+html.edplus-dark-theme .list-group-item,
+html.edplus-dark-theme .ed-tabs,
+html.edplus-dark-theme .ed-tabs-pills,
+html.edplus-dark-theme .tab-content,
+html.edplus-dark-theme .tab-pane,
+html.edplus-dark-theme .ed-menu-list-wrapper,
+html.edplus-dark-theme .ed-menu-list,
+html.edplus-dark-theme .note-postit,
+html.edplus-dark-theme .bg-white,
+html.edplus-dark-theme .bg-light,
+html.edplus-dark-theme .bg-body,
+html.edplus-dark-theme .alert-light,
+html.edplus-dark-theme .accordion-item,
+html.edplus-dark-theme .accordion-button:not(.collapsed),
+html.edplus-dark-theme .table,
+html.edplus-dark-theme .table > :not(caption) > * > * {
+  background-color: #1b2330 !important;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .card,
+html.edplus-dark-theme .container-bg,
+html.edplus-dark-theme .card-header,
+html.edplus-dark-theme .card-footer,
+html.edplus-dark-theme .modal-content,
+html.edplus-dark-theme .dropdown-menu,
+html.edplus-dark-theme .popover,
+html.edplus-dark-theme .list-group-item,
+html.edplus-dark-theme .ed-tabs,
+html.edplus-dark-theme .ed-tabs-pills,
+html.edplus-dark-theme .note-postit,
+html.edplus-dark-theme .accordion-item,
+html.edplus-dark-theme .table,
+html.edplus-dark-theme .table > :not(caption) > * > * {
+  border-color: #3a4558 !important;
+}
+
+html.edplus-dark-theme .card-header,
+html.edplus-dark-theme .card-footer,
+html.edplus-dark-theme .modal-header,
+html.edplus-dark-theme .modal-footer,
+html.edplus-dark-theme .accordion-button {
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme .ed-espace-title {
+  background-color: #2c2050 !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme #content-espacesTravail,
+html.edplus-dark-theme .page-espaces-travail,
+html.edplus-dark-theme #encart-graphiques,
+html.edplus-dark-theme .main-container.container-bg.double-padding {
+  background-color: #111722 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme #content-espacesTravail .ed-vignette,
+html.edplus-dark-theme #content-espacesTravail .ed-vignette .card,
+html.edplus-dark-theme #encart-graphiques .container-bg,
+html.edplus-dark-theme .main-container.container-bg.double-padding .container-bg {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme #content-espacesTravail .ed-vignette h1,
+html.edplus-dark-theme #content-espacesTravail .ed-vignette h2,
+html.edplus-dark-theme #content-espacesTravail .ed-vignette h3,
+html.edplus-dark-theme #content-espacesTravail .ed-vignette a:not(.btn),
+html.edplus-dark-theme #content-espacesTravail .ed-vignette .text-dark,
+html.edplus-dark-theme #content-espacesTravail .ed-vignette .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .main-container.container-bg.double-padding details > summary {
+  border-color: #3a4558 !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .main-container.container-bg.double-padding details > summary:hover,
+html.edplus-dark-theme .main-container.container-bg.double-padding details[open] > summary {
+  background-color: #303b4e !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .dropzone-container,
+html.edplus-dark-theme .double-padding:has(.dropzone-container) {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .double-padding:has(.dropzone-container) a:not(.btn),
+html.edplus-dark-theme .double-padding:has(.dropzone-container) h1,
+html.edplus-dark-theme .double-padding:has(.dropzone-container) h2,
+html.edplus-dark-theme .double-padding:has(.dropzone-container) h3,
+html.edplus-dark-theme .double-padding:has(.dropzone-container) .text-dark,
+html.edplus-dark-theme .double-padding:has(.dropzone-container) .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .node-content-wrapper {
+  border-radius: 4px;
+  color: #d8ddec !important;
+}
+
+html.edplus-dark-theme .node-content-wrapper:hover {
+  background-color: #252e3e !important;
+  color: #f7f8fc !important;
+}
+
+html.edplus-dark-theme .node-content-wrapper-active,
+html.edplus-dark-theme .node-content-wrapper-focused {
+  background-color: #30264c !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme .cloud-actions.ed-button-group {
+  border-color: #3a4558 !important;
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme .dropzone-container .form-check-input:not(:checked) {
+  border-color: #69768c;
+  background-color: #151c28;
+}
+
+html.edplus-dark-theme .bs-datepicker {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .bs-datepicker-head button {
+  background-color: #252e3e !important;
+  color: #c4b5fd !important;
+}
+
+html.edplus-dark-theme .bs-datepicker-head button:hover,
+html.edplus-dark-theme .bs-datepicker-body span:not(.disabled):hover {
+  background-color: #303b4e !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .bs-datepicker-body th,
+html.edplus-dark-theme .bs-datepicker-body span {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .bs-datepicker-body span.is-other-month,
+html.edplus-dark-theme .bs-datepicker-body span.disabled {
+  color: #8f9bb0 !important;
+}
+
+html.edplus-dark-theme .bs-datepicker-body span.custom-today-class {
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-background,
+html.edplus-dark-theme #encart-graphiques .highcharts-plot-background {
+  fill: #1b2330 !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-legend-box {
+  fill: #252e3e !important;
+  stroke: #4b5870 !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-title,
+html.edplus-dark-theme #encart-graphiques .highcharts-subtitle,
+html.edplus-dark-theme #encart-graphiques .highcharts-axis-title,
+html.edplus-dark-theme #encart-graphiques .highcharts-axis-labels text,
+html.edplus-dark-theme #encart-graphiques .highcharts-legend-item text,
+html.edplus-dark-theme #encart-graphiques .highcharts-data-label text {
+  fill: #edf0f7 !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-grid-line,
+html.edplus-dark-theme #encart-graphiques .highcharts-axis-line,
+html.edplus-dark-theme #encart-graphiques .highcharts-tick {
+  stroke: #3a4558 !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-tooltip-box {
+  fill: #252e3e !important;
+  stroke: #4b5870 !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-series-1 .highcharts-graph,
+html.edplus-dark-theme #encart-graphiques .highcharts-legend-item.highcharts-series-1 .highcharts-graph {
+  stroke: #c0c9da !important;
+}
+
+html.edplus-dark-theme #encart-graphiques .highcharts-series-1 .highcharts-point,
+html.edplus-dark-theme #encart-graphiques .highcharts-legend-item.highcharts-series-1 .highcharts-point {
+  fill: #c0c9da !important;
+  stroke: #c0c9da !important;
+}
+
+html.edplus-dark-theme img[alt="Ecole Directe - Accueil"] {
+  filter: brightness(1.8) saturate(0.9);
+}
+
+html.edplus-dark-theme .note-postit .ck-content,
+html.edplus-dark-theme .note-postit .ck-content *:not(img):not(svg):not(path) {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .note-postit .ck-content a {
+  color: #c4b5fd !important;
+}
+
+html.edplus-dark-theme .edt-jour-course {
+  border-color: #7862bd !important;
+  background-color: #252e3e !important;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .edt-jour-course *:not(svg):not(path):not(.badge):not(.chip) {
+  border-color: #7862bd;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .edt-jour-course .edt-jour-bar {
+  background-color: #4b5870;
+}
+
+html.edplus-dark-theme .edt-jour-course .chip-info,
+html.edplus-dark-theme .edt-jour-course .badge {
+  border-color: #315d7a;
+  background-color: #18364b;
+  color: #83cfff;
+}
+
+html.edplus-dark-theme .dhx_cal_container {
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .dhx_cal_weekNumber {
+  color: #aeb8ca !important;
+}
+
+html.edplus-dark-theme .edt-onglets {
+  border-color: #4b5870 !important;
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme .dhx_cal_navline,
+html.edplus-dark-theme .dhx_cal_header,
+html.edplus-dark-theme .dhx_scale_bar,
+html.edplus-dark-theme .dhx_cal_date,
+html.edplus-dark-theme .dhx_cal_tab:not(.active) {
+  border-color: #3a4558 !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .dhx_scale_holder {
+  border-color: #303b4e !important;
+  background-color: #151c28 !important;
+}
+
+html.edplus-dark-theme .dhx_scale_holder_now {
+  background-color: #30264c !important;
+}
+
+html.edplus-dark-theme .dhx_scale_time_slot,
+html.edplus-dark-theme .dhx_scale_hour,
+html.edplus-dark-theme .dhx_cal_data {
+  border-color: #303b4e !important;
+}
+
+html.edplus-dark-theme .dhx_cal_event {
+  --dhx-scheduler-event-background: #252e3e !important;
+  border-color: #7862bd !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .dhx_cal_event .dhx_title,
+html.edplus-dark-theme .dhx_cal_event .dhx_body,
+html.edplus-dark-theme .dhx_cal_event .dhx_footer {
+  border-color: #3a4558 !important;
+  background-color: transparent !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .dhx_cal_prev_button,
+html.edplus-dark-theme .dhx_cal_next_button,
+html.edplus-dark-theme .dhx_cal_today_button,
+html.edplus-dark-theme .dhx_cal_tab:not(.active) {
+  border-color: #4b5870 !important;
+  background-color: #1b2330 !important;
+  color: #c4b5fd !important;
+}
+
+html.edplus-dark-theme .dhx_cal_prev_button:hover,
+html.edplus-dark-theme .dhx_cal_next_button:hover,
+html.edplus-dark-theme .dhx_cal_today_button:hover,
+html.edplus-dark-theme .dhx_cal_tab:not(.active):hover {
+  border-color: #7862bd !important;
+  background-color: #303b4e !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .dhx_cal_tab.active {
+  border-color: #6345c3 !important;
+  background-color: #5034a5 !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .ed-tabs .ed-tab,
+html.edplus-dark-theme .nav-tabs .nav-link,
+html.edplus-dark-theme .nav-pills .nav-link {
+  color: #c4b5fd !important;
+}
+
+html.edplus-dark-theme .ed-tabs .ed-tab.active,
+html.edplus-dark-theme .ed-tabs .ed-tab[aria-selected="true"],
+html.edplus-dark-theme .nav-tabs .nav-link.active,
+html.edplus-dark-theme .nav-pills .nav-link.active,
+html.edplus-dark-theme .item-menu.item-actif {
+  background-color: #5034a5 !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .ed-tabs .ed-tab:hover {
+  border-color: #4b5870 !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .ed-tabs .ed-tab[aria-selected="true"]:hover {
+  border-color: #62567e !important;
+  background-color: #403154 !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme .item-menu {
+  color: #d8ddec;
+}
+
+html.edplus-dark-theme .item-menu:hover,
+html.edplus-dark-theme .list-group-item-action:hover,
+html.edplus-dark-theme .dropdown-item:hover,
+html.edplus-dark-theme .dropdown-item:focus {
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .item-menu.item-actif:hover {
+  background-color: #403154 !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme .btn-primary,
+html.edplus-dark-theme .btn-primary:hover,
+html.edplus-dark-theme .btn-primary:focus,
+html.edplus-dark-theme .btn-primary:active,
+html.edplus-dark-theme .btn-primary.active {
+  border-color: #6345c3 !important;
+  background-color: #5034a5 !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .btn-outline-primary,
+html.edplus-dark-theme .btn-text-primary {
+  border-color: #7862bd;
+  background-color: #1b2330 !important;
+  color: #d1c4ff !important;
+}
+
+html.edplus-dark-theme .btn-outline-primary:hover,
+html.edplus-dark-theme .btn-text-primary:hover {
+  background-color: #30264c !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme .link-primary,
+html.edplus-dark-theme .text-primary {
+  color: #c4b5fd !important;
+}
+
+html.edplus-dark-theme .link-primary:hover {
+  color: #ded6ff !important;
+}
+
+html.edplus-dark-theme .btn-light,
+html.edplus-dark-theme .btn-secondary,
+html.edplus-dark-theme .btn-outline-secondary,
+html.edplus-dark-theme .btn-text-secondary {
+  border-color: #4b5870 !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .avatar-dropdown {
+  background-color: transparent !important;
+  color: #d8ddec !important;
+}
+
+html.edplus-dark-theme .avatar-dropdown:hover,
+html.edplus-dark-theme .avatar-dropdown:focus-visible,
+html.edplus-dark-theme .avatar-dropdown[aria-expanded="true"] {
+  background-color: #303b4e !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .avatar-dropdown .avatar-icon {
+  background-color: #17372f;
+  color: #77dfb9;
+}
+
+html.edplus-dark-theme button:not([class*="btn"]),
+html.edplus-dark-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.edplus-dark-theme select,
+html.edplus-dark-theme textarea,
+html.edplus-dark-theme .form-control,
+html.edplus-dark-theme .form-select {
+  border-color: #4b5870;
+  background-color: #151c28;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme input::placeholder,
+html.edplus-dark-theme textarea::placeholder,
+html.edplus-dark-theme .form-control::placeholder {
+  color: #9aa6bb;
+  opacity: 1;
+}
+
+html.edplus-dark-theme input[type="checkbox"],
+html.edplus-dark-theme input[type="radio"] {
+  accent-color: #a990ff;
+}
+
+html.edplus-dark-theme .form-control:focus,
+html.edplus-dark-theme .form-select:focus,
+html.edplus-dark-theme input:focus-visible,
+html.edplus-dark-theme textarea:focus-visible,
+html.edplus-dark-theme button:focus-visible,
+html.edplus-dark-theme a:focus-visible {
+  border-color: #a990ff;
+  outline-color: #b9a3ff;
+  box-shadow: 0 0 0 0.2rem rgba(185, 163, 255, 0.24);
+}
+
+html.edplus-dark-theme .table,
+html.edplus-dark-theme .table > :not(caption) > * > * {
+  --bs-table-color: #edf0f7;
+  --bs-table-bg: #1b2330;
+  --bs-table-border-color: #3a4558;
+  --bs-table-striped-bg: #202a39;
+  --bs-table-striped-color: #edf0f7;
+  --bs-table-hover-bg: #303b4e;
+  --bs-table-hover-color: #fff;
+}
+
+html.edplus-dark-theme .alert-primary {
+  border-color: #55457f;
+  background-color: #30264c;
+  color: #d4c8ff;
+}
+
+html.edplus-dark-theme .alert-success {
+  border-color: #2c6653;
+  background-color: #17372f;
+  color: #77dfb9;
+}
+
+html.edplus-dark-theme .alert-info {
+  border-color: #315d7a;
+  background-color: #18364b;
+  color: #83cfff;
+}
+
+html.edplus-dark-theme .alert-warning {
+  border-color: #776039;
+  background-color: #49381e;
+  color: #ffcf78;
+}
+
+html.edplus-dark-theme .alert-danger {
+  border-color: #79414b;
+  background-color: #48272e;
+  color: #ff929b;
+}
+
+html.edplus-dark-theme .alert-secondary,
+html.edplus-dark-theme .alert-light {
+  border-color: #465269;
+  background-color: #252e3e;
+  color: #c0c9da;
+}
+
+html.edplus-dark-theme hr,
+html.edplus-dark-theme .border,
+html.edplus-dark-theme .border-top,
+html.edplus-dark-theme .border-bottom,
+html.edplus-dark-theme .border-start,
+html.edplus-dark-theme .border-end {
+  border-color: #3a4558 !important;
+}
+
+html.edplus-dark-theme .edplus-add-note,
+html.edplus-dark-theme .edplus-note-form button,
+html.edplus-dark-theme .edplus-remove-note,
+html.edplus-dark-theme .edplus-hide-workspace,
+html.edplus-dark-theme .edplus-picker-draw,
+html.edplus-dark-theme .edplus-picker-reset {
+  border-color: #4b5870;
+  background-color: #252e3e;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .edplus-note-form,
+html.edplus-dark-theme .edplus-random-picker {
+  border-color: #3a4558;
+  background-color: #1b2330;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .edplus-note-form input {
+  border-color: #4b5870;
+  background-color: #151c28;
+  color: #edf0f7;
+}
+
+html.edplus-dark-theme .edplus-temp-note {
+  background-color: #49381e;
+  color: #ffcf78;
+}
+
+html.edplus-dark-theme .edplus-picker-empty {
+  color: #aeb8ca;
+}
+
+html.edplus-dark-theme .edplus-picker-history > summary {
+  display: list-item;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #3a4558;
+  border-radius: 4px;
+  background-color: #252e3e;
+  color: #edf0f7;
+  font-weight: 600;
+}
+
+html.edplus-dark-theme .edplus-picker-history > summary::marker {
+  color: #b8a9ff;
+}
+
+html.edplus-dark-theme .edplus-picker-history > summary:hover {
+  background-color: #303b4e;
+}
+
+html.edplus-dark-theme .edplus-picker-history > summary:focus-visible {
+  outline: 2px solid #8e7ae6;
+  outline-offset: 2px;
+}
+
+html.edplus-dark-theme .edplus-hide-workspace {
+  color: #c4b5fd;
+}
+
+html.edplus-dark-theme .edplus-picker-highlighted .ed-card {
+  box-shadow: 0 0 0 3px #ffca70, 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+html.edplus-dark-theme .edplus-picker-winner .ed-card {
+  box-shadow: 0 0 0 4px #63d6ab, 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+html.edplus-dark-theme .tooltip-custom {
+  background-color: #252e3e;
+  color: #f7f8fc;
+}
+
+html.edplus-dark-theme .cg-busy-backdrop {
+  background-color: rgba(17, 23, 34, 0.76) !important;
+}
+
+html.edplus-dark-theme ::selection {
+  background: #5034a5;
+  color: #fff;
+}
+
+html.edplus-dark-theme #content-espaceTravail .espace-travail-contenu,
+html.edplus-dark-theme #content-espaceTravail .ed-vignette,
+html.edplus-dark-theme #content-espaceTravail .ed-vignette .ed-card,
+html.edplus-dark-theme #content-espaceTravail .ed-vignette .card,
+html.edplus-dark-theme #content-espaceTravail .avatar-name-container {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme #content-espaceTravail .avatar-name-container *,
+html.edplus-dark-theme #content-espaceTravail .ed-vignette a:not(.btn),
+html.edplus-dark-theme #content-espaceTravail .ed-vignette .text-dark,
+html.edplus-dark-theme #content-espaceTravail .ed-vignette .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .edplus-hidden-workspaces,
+html.edplus-dark-theme .edplus-hidden-workspaces > summary,
+html.edplus-dark-theme .edplus-hidden-list,
+html.edplus-dark-theme #content-espacesTravail details > summary {
+  border-color: #3a4558 !important;
+  background-color: #252e3e !important;
+  color: #d8ddec !important;
+}
+
+html.edplus-dark-theme .edplus-hidden-workspaces > summary:hover,
+html.edplus-dark-theme #content-espacesTravail details > summary:hover,
+html.edplus-dark-theme .edplus-hidden-workspaces[open] > summary {
+  background-color: #303b4e !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme #portemonnaie,
+html.edplus-dark-theme #portemonnaie .container-bg,
+html.edplus-dark-theme #portemonnaie .card,
+html.edplus-dark-theme #portemonnaie .card-body,
+html.edplus-dark-theme #portemonnaie .tab-content,
+html.edplus-dark-theme #portemonnaie .tab-pane {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme #portemonnaie {
+  border-bottom-color: #3a4558 !important;
+}
+
+html.edplus-dark-theme .dhx_scheduler_month,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_month_table,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_month_row,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_month_cell,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_body,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_body .dhx_month_body,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_body .dhx_month_head {
+  border-color: #303b4e !important;
+  background-color: #151c28 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_head,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_head * {
+  border-color: #3a4558 !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_body .dhx_cal_day_num,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_month_body .dhx_month_head,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_month_cell {
+  color: #c0c9da !important;
+}
+
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_month_cell.dhx_now,
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_month_cell.dhx_now .dhx_cal_day_num {
+  background-color: #30264c !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_event_line_content {
+  border-color: #7862bd !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .dhx_scheduler_month .dhx_cal_event_line_content:hover {
+  background-color: #303b4e !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .modal-header.d-print-none button,
+html.edplus-dark-theme .modal-header.d-print-none .btn {
+  border-color: #4b5870 !important;
+  background-color: #303b4e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .modal-header.d-print-none button:hover,
+html.edplus-dark-theme .modal-header.d-print-none .btn:hover {
+  border-color: #7862bd !important;
+  background-color: #3a4558 !important;
+  color: #fff !important;
+}
+
+html.edplus-dark-theme .modal-header.d-print-none .btn-close {
+  border-color: transparent !important;
+  background-color: transparent !important;
+  filter: invert(1) brightness(0.9);
+}
+
+html.edplus-dark-theme .modal-body.text-center,
+html.edplus-dark-theme ngx-extended-pdf-viewer,
+html.edplus-dark-theme ngx-extended-pdf-viewer #outerContainer,
+html.edplus-dark-theme ngx-extended-pdf-viewer #viewerContainer {
+  background-color: #111722 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme ngx-extended-pdf-viewer #toolbarContainer,
+html.edplus-dark-theme ngx-extended-pdf-viewer .toolbar,
+html.edplus-dark-theme ngx-extended-pdf-viewer .findbar,
+html.edplus-dark-theme ngx-extended-pdf-viewer #secondaryToolbar,
+html.edplus-dark-theme ngx-extended-pdf-viewer .secondaryToolbar,
+html.edplus-dark-theme ngx-extended-pdf-viewer .toolbarButton,
+html.edplus-dark-theme ngx-extended-pdf-viewer .dropdownToolbarButton,
+html.edplus-dark-theme ngx-extended-pdf-viewer .splitToolbarButton {
+  border-color: #3a4558 !important;
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme ngx-extended-pdf-viewer .toolbarButton:hover,
+html.edplus-dark-theme ngx-extended-pdf-viewer .dropdownToolbarButton:hover,
+html.edplus-dark-theme ngx-extended-pdf-viewer .splitToolbarButton:hover {
+  background-color: #303b4e !important;
+}
+
+html.edplus-dark-theme ngx-extended-pdf-viewer .pdfViewer .page {
+  background-color: #fff !important;
+}
+
+html.edplus-dark-theme ngx-extended-pdf-viewer pdf-zoom-dropdown #scaleSelectContainer,
+html.edplus-dark-theme ngx-extended-pdf-viewer pdf-zoom-dropdown #scaleSelect,
+html.edplus-dark-theme ngx-extended-pdf-viewer #scaleSelect {
+  border-color: #69768c !important;
+  background-color: #151c28 !important;
+  color: #edf0f7 !important;
+  color-scheme: dark;
+}
+
+html.edplus-dark-theme ngx-extended-pdf-viewer pdf-zoom-dropdown #scaleSelect option,
+html.edplus-dark-theme ngx-extended-pdf-viewer #scaleSelect option {
+  background-color: #252e3e !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme ngx-extended-pdf-viewer pdf-zoom-dropdown #scaleSelect:focus-visible,
+html.edplus-dark-theme ngx-extended-pdf-viewer #scaleSelect:focus-visible {
+  border-color: #a990ff !important;
+  outline: 2px solid #b9a3ff;
+  outline-offset: 1px;
+}
+
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus,
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .ed-cdt-documents,
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .ed-cdt-documents .list-elem > li {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .pied-ligne,
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .pied-ligne-titre,
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .ed-cdt-documents .list-elem > li button {
+  color: #d8ddec !important;
+}
+
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .ed-cdt-documents .list-elem > li:hover {
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme .ed-card > .card-footer.bloc-plus .ed-cdt-documents .list-elem > li button:hover {
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme p.contenu-non-maitrise.contenuAfaire.ck-content {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme p.contenu-non-maitrise.contenuAfaire.ck-content .edplus-dark-color-adjusted {
+  color: var(--edplus-dark-adjusted-color) !important;
+}
+
+html.edplus-dark-theme p.contenu-non-maitrise.contenuAfaire.ck-content.edplus-dark-color-adjusted {
+  color: var(--edplus-dark-adjusted-color) !important;
+}
+
+html.edplus-dark-theme p.contenu-non-maitrise.contenuAfaire.ck-content .edplus-dark-background-adjusted {
+  background-color: var(--edplus-dark-adjusted-background) !important;
+}
+
+html.edplus-dark-theme p.contenu-non-maitrise.contenuAfaire.ck-content.edplus-dark-background-adjusted {
+  background-color: var(--edplus-dark-adjusted-background) !important;
+}
+
+html.edplus-dark-theme .un-message {
+  border-color: #303b4e !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+html.edplus-dark-theme .un-message:hover,
+html.edplus-dark-theme .un-message:focus-within {
+  border-color: #4b5870 !important;
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme .un-message a:not(.btn),
+html.edplus-dark-theme .un-message .text-dark,
+html.edplus-dark-theme .un-message .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .messagerie-dossier.actif {
+  border-color: #62567e !important;
+  background-color: #302b3d !important;
+  color: #e5dcff !important;
+}
+
+html.edplus-dark-theme .messagerie-dossier.actif:hover,
+html.edplus-dark-theme .messagerie-dossier.actif:focus-visible {
+  border-color: #7862bd !important;
+  background-color: #393248 !important;
+  color: #f2edff !important;
+}
+
+html.edplus-dark-theme main#login,
+html.edplus-dark-theme main#login .container-bg,
+html.edplus-dark-theme main#login .card,
+html.edplus-dark-theme main#login .card-body,
+html.edplus-dark-theme main#login .form-container {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme main#login .login-container {
+  border: 1px solid #3a4558 !important;
+  background-color: #171f2d !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4) !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme main#login .login-container .autopromo {
+  border: 1px solid #3a4558;
+  border-radius: 0.75rem;
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme main#login .login-container .autopromo-container {
+  border: 0;
+  background-color: transparent !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme main#login .login-container .autopromo-img {
+  background-color: transparent !important;
+}
+
+html.edplus-dark-theme main#login h1,
+html.edplus-dark-theme main#login h2,
+html.edplus-dark-theme main#login label,
+html.edplus-dark-theme main#login .login-container .bloc-connexion > span,
+html.edplus-dark-theme main#login .login-container .autopromo-container .text-desktop,
+html.edplus-dark-theme main#login .login-container .autopromo-container .text-mobile,
+html.edplus-dark-theme main#login .text-dark,
+html.edplus-dark-theme main#login .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme section#quoi-de-neuf-panel {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme section#quoi-de-neuf-panel li {
+  border-color: #303b4e !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme section#quoi-de-neuf-panel .message-item,
+html.edplus-dark-theme section#quoi-de-neuf-panel .message-inner {
+  border-color: #303b4e !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme section#quoi-de-neuf-panel .message-item:focus-within {
+  border-color: #4b5870 !important;
+  background-color: #252e3e !important;
+}
+
+html.edplus-dark-theme section#quoi-de-neuf-panel h2,
+html.edplus-dark-theme section#quoi-de-neuf-panel h3,
+html.edplus-dark-theme section#quoi-de-neuf-panel .message-head,
+html.edplus-dark-theme section#quoi-de-neuf-panel .qa-message-content,
+html.edplus-dark-theme section#quoi-de-neuf-panel .qa-message-what,
+html.edplus-dark-theme section#quoi-de-neuf-panel a:not(.btn),
+html.edplus-dark-theme section#quoi-de-neuf-panel .text-dark,
+html.edplus-dark-theme section#quoi-de-neuf-panel .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .ed-card.p-4 {
+  border-color: #3a4558 !important;
+  background-color: #1b2330 !important;
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .ed-card.p-4 p,
+html.edplus-dark-theme .ed-card.p-4 li,
+html.edplus-dark-theme .ed-card.p-4 .text-dark,
+html.edplus-dark-theme .ed-card.p-4 .text-body {
+  color: #edf0f7 !important;
+}
+
+html.edplus-dark-theme .ed-card.p-4 .text-muted,
+html.edplus-dark-theme .ed-card.p-4 small {
+  color: #aeb8ca !important;
+}
+
+html.edplus-dark-theme section#quoi-de-neuf-panel .text-muted,
+html.edplus-dark-theme section#quoi-de-neuf-panel .qa-message-when,
+html.edplus-dark-theme section#quoi-de-neuf-panel .qa-message-when-data,
+html.edplus-dark-theme section#quoi-de-neuf-panel time {
+  color: #aeb8ca !important;
+}

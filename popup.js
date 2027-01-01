@@ -1,6 +1,7 @@
 "use strict";
 
 const toggle = document.getElementById("enabled");
+const darkThemeToggle = document.getElementById("dark-theme-enabled");
 const ctrlEnterSendToggle = document.getElementById("ctrl-enter-send-enabled");
 const featureToggles = [
   { element: document.getElementById("notes-enabled"), key: "notesEnabled" },
@@ -27,6 +28,7 @@ const moduleResetButtons = [
 ];
 const activationStorageKeys = new Set([
   "enabled",
+  "darkThemeEnabled",
   "ctrlEnterSendEnabled",
   "notesEnabled",
   "workspaceHidingEnabled",
@@ -44,6 +46,13 @@ const confirmResetButton = document.getElementById("confirm-reset");
 const cancelResetButton = document.getElementById("cancel-reset");
 let resetInProgress = false;
 let pendingReset = null;
+let hasStoredThemePreference = false;
+let themePreferenceChangeReceived = false;
+const systemPrefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyPopupTheme(enabled) {
+  document.documentElement.dataset.theme = enabled ? "dark" : "light";
+}
 
 function message(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || key;
@@ -160,6 +169,7 @@ function refreshModuleResetButtons() {
 
 chrome.storage.local.get({
   enabled: true,
+  darkThemeEnabled: null,
   ctrlEnterSendEnabled: false,
   notesEnabled: true,
   workspaceHidingEnabled: true,
@@ -168,6 +178,7 @@ chrome.storage.local.get({
 }, function (settings) {
   if (chrome.runtime.lastError) {
     toggle.disabled = true;
+    darkThemeToggle.disabled = true;
     ctrlEnterSendToggle.disabled = true;
     featureToggles.forEach(function (item) { item.element.disabled = true; });
     moduleResetButtons.forEach(function (item) { item.element.disabled = true; });
@@ -176,12 +187,45 @@ chrome.storage.local.get({
     return;
   }
   toggle.checked = settings.enabled !== false;
+  if (!themePreferenceChangeReceived) {
+    hasStoredThemePreference = typeof settings.darkThemeEnabled === "boolean";
+    darkThemeToggle.checked = hasStoredThemePreference
+      ? settings.darkThemeEnabled
+      : systemPrefersDarkTheme.matches;
+    applyPopupTheme(darkThemeToggle.checked);
+  }
   ctrlEnterSendToggle.checked = settings.ctrlEnterSendEnabled === true;
   featureToggles.forEach(function (item) {
     item.element.checked = settings[item.key] !== false;
   });
   clearStatus();
   refreshModuleResetButtons();
+});
+
+darkThemeToggle.addEventListener("change", function () {
+  const previous = !darkThemeToggle.checked;
+  darkThemeToggle.disabled = true;
+  chrome.storage.local.set({ darkThemeEnabled: darkThemeToggle.checked }, function () {
+    if (chrome.runtime.lastError) {
+      darkThemeToggle.checked = previous;
+      applyPopupTheme(previous);
+      status.textContent = message("statusSaveError");
+      status.hidden = false;
+    } else {
+      themePreferenceChangeReceived = true;
+      hasStoredThemePreference = true;
+      applyPopupTheme(darkThemeToggle.checked);
+      clearStatus();
+    }
+    darkThemeToggle.disabled = false;
+  });
+});
+
+systemPrefersDarkTheme.addEventListener("change", function (event) {
+  if (!hasStoredThemePreference) {
+    darkThemeToggle.checked = event.matches;
+    applyPopupTheme(event.matches);
+  }
 });
 
 toggle.addEventListener("change", function () {
@@ -238,6 +282,14 @@ chrome.storage.onChanged.addListener(function (changes, areaName) {
   if (Object.prototype.hasOwnProperty.call(changes, "enabled")) {
     toggle.checked = changes.enabled.newValue !== false;
     clearStatus();
+  }
+  if (Object.prototype.hasOwnProperty.call(changes, "darkThemeEnabled")) {
+    themePreferenceChangeReceived = true;
+    hasStoredThemePreference = typeof changes.darkThemeEnabled.newValue === "boolean";
+    darkThemeToggle.checked = hasStoredThemePreference
+      ? changes.darkThemeEnabled.newValue
+      : systemPrefersDarkTheme.matches;
+    applyPopupTheme(darkThemeToggle.checked);
   }
   if (Object.prototype.hasOwnProperty.call(changes, "ctrlEnterSendEnabled")) {
     ctrlEnterSendToggle.checked = changes.ctrlEnterSendEnabled.newValue === true;

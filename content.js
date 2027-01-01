@@ -13,6 +13,10 @@
   ];
   const pickerStoragePrefix = "edplusRandomPicker:";
   const requestedAllMembers = new Map();
+  const darkThemeColors = globalThis.EdPlusDarkThemeColors;
+  const systemPrefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const homeworkContentSelector = "p.contenu-non-maitrise.contenuAfaire.ck-content";
+  let darkThemePreference = null;
   let currentPath = location.pathname;
   let currentSection = getCurrentSection();
   let normalizeNotes = false;
@@ -37,6 +41,135 @@
   const storageChangesReceived = new Set();
   let recalculateTimer = null;
   let processing = false;
+
+  function isDarkThemeActive() {
+    return document.documentElement.classList.contains("edplus-dark-theme");
+  }
+
+  function getHomeworkBackground(element) {
+    let current = element.parentElement;
+    while (current) {
+      const color = darkThemeColors.parseColor(window.getComputedStyle(current).backgroundColor);
+      if (color && color.a > 0) {
+        return color;
+      }
+      current = current.parentElement;
+    }
+    return darkThemeColors.parseColor("rgb(17, 23, 34)");
+  }
+
+  function clearDarkHomeworkColor(element) {
+    element.style.removeProperty("--edplus-dark-adjusted-color");
+    element.style.removeProperty("--edplus-dark-adjusted-background");
+    element.classList.remove("edplus-dark-color-adjusted", "edplus-dark-background-adjusted");
+    element.removeAttribute("data-edplus-dark-colorized");
+    element.removeAttribute("data-edplus-dark-color-signature");
+  }
+
+  function clearDarkHomeworkColors() {
+    document.querySelectorAll("[data-edplus-dark-colorized]").forEach(function (element) {
+      clearDarkHomeworkColor(element);
+    });
+  }
+
+  function adjustDarkHomeworkColors(root) {
+    if (!isDarkThemeActive() || !root) {
+      return;
+    }
+
+    const contentBlocks = [];
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches(homeworkContentSelector)) {
+      contentBlocks.push(root);
+    } else if (root.nodeType === Node.ELEMENT_NODE) {
+      const containingContent = root.closest(homeworkContentSelector);
+      if (containingContent) {
+        contentBlocks.push(containingContent);
+      }
+    }
+    if (typeof root.querySelectorAll === "function") {
+      contentBlocks.push.apply(contentBlocks, root.querySelectorAll(homeworkContentSelector));
+    }
+
+    contentBlocks.forEach(function (content) {
+      const styledElements = [];
+      if (content.hasAttribute("style")) {
+        styledElements.push(content);
+      }
+      styledElements.push.apply(styledElements, content.querySelectorAll("[style]"));
+      styledElements.forEach(function (element) {
+        if (element.hasAttribute("data-edplus-dark-colorized")) {
+          const currentSignature = JSON.stringify([element.style.color, element.style.backgroundColor]);
+          if (element.getAttribute("data-edplus-dark-color-signature") === currentSignature) {
+            return;
+          }
+          clearDarkHomeworkColor(element);
+        }
+
+        const hasCustomColor = element.style.color !== "";
+        const hasCustomBackground = element.style.backgroundColor !== "";
+        if (!hasCustomColor && !hasCustomBackground) {
+          return;
+        }
+
+        const computed = window.getComputedStyle(element);
+        let adjustedBackground = null;
+        if (hasCustomBackground) {
+          adjustedBackground = darkThemeColors.adjustBackgroundForDarkTheme(computed.backgroundColor);
+          if (adjustedBackground) {
+            element.style.setProperty(
+              "--edplus-dark-adjusted-background",
+              darkThemeColors.toCss(adjustedBackground)
+            );
+            element.classList.add("edplus-dark-background-adjusted");
+          }
+        }
+
+        if (hasCustomColor || adjustedBackground) {
+          const foreground = hasCustomColor
+            ? darkThemeColors.adjustTextForDarkTheme(
+              computed.color,
+              adjustedBackground || getHomeworkBackground(element)
+            )
+            : darkThemeColors.parseColor("#edf0f7");
+          if (foreground) {
+            element.style.setProperty("--edplus-dark-adjusted-color", darkThemeColors.toCss(foreground));
+            element.classList.add("edplus-dark-color-adjusted");
+          }
+        }
+
+        if (element.classList.contains("edplus-dark-color-adjusted") ||
+            element.classList.contains("edplus-dark-background-adjusted")) {
+          element.setAttribute("data-edplus-dark-colorized", "");
+          element.setAttribute(
+            "data-edplus-dark-color-signature",
+            JSON.stringify([element.style.color, element.style.backgroundColor])
+          );
+        }
+      });
+    });
+  }
+
+  function applyDarkTheme() {
+    const darkThemeEnabled = darkThemePreference === null
+      ? systemPrefersDarkTheme.matches
+      : darkThemePreference;
+    document.documentElement.classList.toggle(
+      "edplus-dark-theme",
+      darkThemeEnabled
+    );
+    if (darkThemeEnabled) {
+      adjustDarkHomeworkColors(document);
+    } else {
+      clearDarkHomeworkColors();
+    }
+  }
+
+  applyDarkTheme();
+  systemPrefersDarkTheme.addEventListener("change", function () {
+    if (darkThemePreference === null) {
+      applyDarkTheme();
+    }
+  });
 
   function message(key, substitutions) {
     return chrome.i18n.getMessage(key, substitutions) || key;
@@ -1455,6 +1588,7 @@
       return;
     }
     if (currentSection === "homework") {
+      adjustDarkHomeworkColors(document);
       if (!homeworkAttachmentsEnabled) {
         cleanupAttachmentDownloadButtons();
         return;
@@ -1469,6 +1603,9 @@
     const nextPath = location.pathname;
     if (nextSection === currentSection && nextPath === currentPath) {
       return;
+    }
+    if (currentSection === "homework" && nextSection !== "homework") {
+      clearDarkHomeworkColors();
     }
     cleanupPage();
     currentSection = nextSection;
@@ -1536,8 +1673,28 @@
     }
   });
 
-  const routeObserver = new MutationObserver(syncPageSection);
-  routeObserver.observe(document.documentElement, { childList: true, subtree: true });
+  const routeObserver = new MutationObserver(function (mutations) {
+    syncPageSection();
+    if (!isDarkThemeActive() || currentSection !== "homework") {
+      return;
+    }
+    mutations.forEach(function (mutation) {
+      if (mutation.type === "attributes") {
+        const target = mutation.target;
+        if (target.matches(homeworkContentSelector) || target.closest(homeworkContentSelector)) {
+          adjustDarkHomeworkColors(target);
+        }
+      } else {
+        mutation.addedNodes.forEach(adjustDarkHomeworkColors);
+      }
+    });
+  });
+  routeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["style"],
+    childList: true,
+    subtree: true
+  });
   window.setInterval(syncPageSection, 500);
   window.addEventListener("pageshow", syncPageSection);
   window.addEventListener("popstate", syncPageSection);
@@ -1550,6 +1707,13 @@
   chrome.storage.onChanged.addListener(function (changes, areaName) {
     if (areaName !== "local") {
       return;
+    }
+    if (Object.prototype.hasOwnProperty.call(changes, "darkThemeEnabled")) {
+      storageChangesReceived.add("darkThemeEnabled");
+      darkThemePreference = typeof changes.darkThemeEnabled.newValue === "boolean"
+        ? changes.darkThemeEnabled.newValue
+        : null;
+      applyDarkTheme();
     }
     let featureSettingsChanged = false;
     if (Object.prototype.hasOwnProperty.call(changes, "notesEnabled")) {
@@ -1620,6 +1784,7 @@
 
   chrome.storage.local.get({
     enabled: true,
+    darkThemeEnabled: null,
     normalizeNotes: false,
     hiddenWorkspaces: [],
     ctrlEnterSendEnabled: false,
@@ -1632,6 +1797,12 @@
       console.error(message("settingsReadError"), chrome.runtime.lastError);
       setExtensionEnabled(true);
       return;
+    }
+    if (!storageChangesReceived.has("darkThemeEnabled")) {
+      darkThemePreference = typeof settings.darkThemeEnabled === "boolean"
+        ? settings.darkThemeEnabled
+        : null;
+      applyDarkTheme();
     }
     if (!storageChangesReceived.has("normalizeNotes")) {
       normalizeNotes = settings.normalizeNotes === true;

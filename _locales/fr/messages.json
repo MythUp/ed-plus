@@ -11,6 +11,9 @@
   "toggleLabel": {
     "message": "Activer l'extension"
   },
+  "darkThemeToggle": {
+    "message": "Thème sombre"
+  },
   "featureSettingsTitle": {
     "message": "Fonctionnalités"
   },

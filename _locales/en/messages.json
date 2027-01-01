@@ -11,6 +11,9 @@
   "toggleLabel": {
     "message": "Enable the extension"
   },
+  "darkThemeToggle": {
+    "message": "Dark theme"
+  },
   "featureSettingsTitle": {
     "message": "Features"
   },
